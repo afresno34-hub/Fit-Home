@@ -9,6 +9,8 @@ services:
     envVars:
       - key: NODE_ENV
         value: production
+      - key: SESSION_SECRET
+        generateValue: true
       - key: SUPABASE_URL
         value: https://gsjrysqncvepkoyeuibz.supabase.co
       - key: SUPABASE_ANON_KEY

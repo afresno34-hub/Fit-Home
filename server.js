@@ -133,14 +133,127 @@ function parseBody(req) {
   });
 }
 
-function sendJson(res, statusCode, data) {
-  res.writeHead(statusCode, {
+function sendJson(res, statusCode, data, extraHeaders = {}) {
+  res.writeHead(statusCode, Object.assign({
     'Content-Type': 'application/json; charset=UTF-8',
+    'Cache-Control': 'no-store',
     'Access-Control-Allow-Origin': '*',
     'Access-Control-Allow-Methods': 'GET, POST, OPTIONS',
     'Access-Control-Allow-Headers': 'Content-Type, Authorization'
-  });
+  }, extraHeaders));
   res.end(JSON.stringify(data));
+}
+
+// ================= SISTEMA DE COOKIES FIRMADAS (HttpOnly · HMAC-SHA256) =================
+const SESSION_COOKIE_NAME = 'fithome_session';
+const SESSION_MAX_AGE_SEC = 60 * 60 * 24 * 7; // 7 días
+const SESSION_SECRET = process.env.SESSION_SECRET ||
+  crypto.createHash('sha256').update('fithome-ia-cookie-secret-' + ADMIN_ACCOUNT.password).digest('hex');
+
+function parseCookies(req) {
+  const header = req.headers.cookie || '';
+  const out = {};
+  header.split(';').forEach(pair => {
+    const idx = pair.indexOf('=');
+    if (idx > 0) {
+      const k = pair.slice(0, idx).trim();
+      const v = pair.slice(idx + 1).trim();
+      out[k] = decodeURIComponent(v);
+    }
+  });
+  return out;
+}
+
+function signSessionToken(user) {
+  const payload = {
+    id: user.id,
+    name: user.name || 'Atleta FitHome',
+    email: (user.email || '').toLowerCase(),
+    role: user.role || 'athlete',
+    plan: user.plan || 'free',
+    verified: Boolean(user.verified),
+    exp: Date.now() + SESSION_MAX_AGE_SEC * 1000
+  };
+  const encoded = Buffer.from(JSON.stringify(payload)).toString('base64url');
+  const sig = crypto.createHmac('sha256', SESSION_SECRET).update(encoded).digest('base64url');
+  return `${encoded}.${sig}`;
+}
+
+function verifySessionToken(token) {
+  if (!token || typeof token !== 'string' || !token.includes('.')) return null;
+  const parts = token.split('.');
+  if (parts.length !== 2) return null;
+  const [encoded, sig] = parts;
+  const expected = crypto.createHmac('sha256', SESSION_SECRET).update(encoded).digest('base64url');
+  try {
+    const a = Buffer.from(sig);
+    const b = Buffer.from(expected);
+    if (a.length !== b.length || !crypto.timingSafeEqual(a, b)) return null;
+    const payload = JSON.parse(Buffer.from(encoded, 'base64url').toString('utf8'));
+    if (!payload.exp || payload.exp < Date.now()) return null;
+    return payload;
+  } catch (e) {
+    return null;
+  }
+}
+
+function isHttpsRequest(req) {
+  const proto = (req.headers['x-forwarded-proto'] || '').split(',')[0].trim().toLowerCase();
+  return proto === 'https';
+}
+
+function buildSessionCookieHeader(req, user) {
+  const token = signSessionToken(user);
+  const parts = [
+    `${SESSION_COOKIE_NAME}=${encodeURIComponent(token)}`,
+    'Path=/',
+    'HttpOnly',
+    'SameSite=Lax',
+    `Max-Age=${SESSION_MAX_AGE_SEC}`
+  ];
+  if (isHttpsRequest(req)) parts.push('Secure');
+  return parts.join('; ');
+}
+
+function buildClearCookieHeader(req) {
+  const parts = [
+    `${SESSION_COOKIE_NAME}=`,
+    'Path=/',
+    'HttpOnly',
+    'SameSite=Lax',
+    'Max-Age=0'
+  ];
+  if (isHttpsRequest(req)) parts.push('Secure');
+  return parts.join('; ');
+}
+
+function sanitizeUser(u) {
+  if (!u) return null;
+  const { password, ...safe } = u;
+  return safe;
+}
+
+function getSessionUser(req) {
+  const cookies = parseCookies(req);
+  const payload = verifySessionToken(cookies[SESSION_COOKIE_NAME]);
+  if (!payload) return null;
+
+  if (payload.role === 'admin' && payload.email === ADMIN_ACCOUNT.email) {
+    return { id: ADMIN_ACCOUNT.id, name: ADMIN_ACCOUNT.name, email: ADMIN_ACCOUNT.email, role: 'admin', plan: 'elite' };
+  }
+  if (payload.role === 'physio') {
+    const physios = readJsonFile('physios.json', []);
+    const p = physios.find(x => x.email.toLowerCase() === payload.email);
+    if (p) {
+      if ((p.status || 'pending') !== 'approved') return null;
+      return sanitizeUser(p);
+    }
+    return payload.verified ? { id: payload.id, name: payload.name, email: payload.email, role: 'physio', status: 'approved', verified: true } : null;
+  }
+  const users = readJsonFile('users.json', []);
+  const u = users.find(x => x.email.toLowerCase() === payload.email);
+  if (u) return sanitizeUser(u);
+  return { id: payload.id, name: payload.name || 'Atleta FitHome', email: payload.email, role: 'athlete', plan: payload.plan || 'free' };
 }
 
 const server = http.createServer(async (req, res) => {
@@ -308,6 +421,7 @@ const server = http.createServer(async (req, res) => {
             level: newUser.level,
             injury: newUser.injury
           }).catch(() => {});
+          const regHeaders = emailConfirmationSent ? {} : { 'Set-Cookie': buildSessionCookieHeader(req, newUser) };
           return sendJson(res, 201, {
             success: true,
             requiresEmailConfirmation: emailConfirmationSent,
@@ -315,9 +429,25 @@ const server = http.createServer(async (req, res) => {
             message: emailConfirmationSent
               ? `¡Cuenta creada! Revisa tu bandeja de entrada (${cleanEmail}) y haz clic en el enlace de confirmación de Supabase para activar tu cuenta.`
               : 'Atleta registrado con éxito.',
-            user: newUser
-          });
+            user: sanitizeUser(newUser)
+          }, regHeaders);
         }
+      }
+
+      // 1A. VALIDAR COOKIE DE SESIÓN ACTIVA
+      if (pathname === '/api/auth/me' && req.method === 'GET') {
+        const sessionUser = getSessionUser(req);
+        if (!sessionUser) {
+          return sendJson(res, 401, { authenticated: false, user: null });
+        }
+        return sendJson(res, 200, { authenticated: true, user: sessionUser });
+      }
+
+      // 1C. CERRAR SESIÓN (ELIMINAR COOKIE SEGURA)
+      if (pathname === '/api/auth/logout' && req.method === 'POST') {
+        return sendJson(res, 200, { success: true, message: 'Sesión cerrada y cookie eliminada.' }, {
+          'Set-Cookie': buildClearCookieHeader(req)
+        });
       }
 
       // 1B. REENVIAR CORREO DE CONFIRMACIÓN (SUPABASE AUTH)
@@ -354,15 +484,15 @@ const server = http.createServer(async (req, res) => {
 
         // 2A. Verificar cuenta de Administrador
         if (cleanEmail === ADMIN_ACCOUNT.email && password === ADMIN_ACCOUNT.password) {
-          return sendJson(res, 200, {
-            success: true,
-            user: {
-              id: ADMIN_ACCOUNT.id,
-              name: ADMIN_ACCOUNT.name,
-              email: ADMIN_ACCOUNT.email,
-              role: 'admin',
-              plan: 'elite'
-            }
+          const adminSafe = {
+            id: ADMIN_ACCOUNT.id,
+            name: ADMIN_ACCOUNT.name,
+            email: ADMIN_ACCOUNT.email,
+            role: 'admin',
+            plan: 'elite'
+          };
+          return sendJson(res, 200, { success: true, user: adminSafe }, {
+            'Set-Cookie': buildSessionCookieHeader(req, adminSafe)
           });
         }
 
@@ -392,7 +522,10 @@ const server = http.createServer(async (req, res) => {
               writeJsonFile('users.json', users);
             }
           }
-          return sendJson(res, 200, { success: true, user: athlete });
+          const safeAthlete = sanitizeUser(athlete);
+          return sendJson(res, 200, { success: true, user: safeAthlete }, {
+            'Set-Cookie': buildSessionCookieHeader(req, safeAthlete)
+          });
         }
 
         // 2C. Buscar en fisioterapeutas (BLOQUEO ESTRICTO SI NO ESTÁ APROBADO POR ADMIN)
@@ -427,7 +560,10 @@ const server = http.createServer(async (req, res) => {
               error: '❌ Tu solicitud de Fisioterapeuta fue rechazada por administración: ' + (physio.rejectionReason || 'Documentación incompleta.')
             });
           }
-          return sendJson(res, 200, { success: true, user: physio });
+          const safePhysio = sanitizeUser(physio);
+          return sendJson(res, 200, { success: true, user: safePhysio }, {
+            'Set-Cookie': buildSessionCookieHeader(req, safePhysio)
+          });
         }
 
         return sendJson(res, 401, { success: false, error: 'Credenciales inválidas. Verifica correo y contraseña.' });
@@ -435,8 +571,12 @@ const server = http.createServer(async (req, res) => {
 
       // 3. CAMBIO / UPGRADE DE MEMBRESÍA
       if (pathname === '/api/auth/upgrade' && req.method === 'POST') {
+        const sessUser = getSessionUser(req);
+        if (!sessUser) {
+          return sendJson(res, 401, { success: false, error: 'Inicia sesión para cambiar tu membresía.' });
+        }
         const body = await parseBody(req);
-        const email = body.email;
+        const email = body.email || sessUser.email;
         const plan = body.plan || body.newPlan;
 
         if (!email || !plan) {
@@ -453,18 +593,29 @@ const server = http.createServer(async (req, res) => {
         writeJsonFile('users.json', users);
         const cfgUpg = readJsonFile('config.json', {});
         supabaseRequest(cfgUpg, 'users', 'PATCH', { plan }, `email=eq.${encodeURIComponent(user.email.toLowerCase())}`).catch(() => {});
-        return sendJson(res, 200, { success: true, message: 'Plan actualizado a ' + plan, user });
+        const safeUpgraded = sanitizeUser(user);
+        return sendJson(res, 200, { success: true, message: 'Plan actualizado a ' + plan, user: safeUpgraded }, {
+          'Set-Cookie': buildSessionCookieHeader(req, safeUpgraded)
+        });
       }
 
       // 4. LISTADO DE PACIENTES PARA EL FISIOTERAPEUTA
       if (pathname === '/api/physio/patients' && req.method === 'GET') {
+        const sessClinician = getSessionUser(req);
+        if (!sessClinician || !['physio', 'admin'].includes(sessClinician.role)) {
+          return sendJson(res, 403, { success: false, error: 'Acceso restringido a Fisioterapeutas aprobados o Administradores.' });
+        }
         const users = readJsonFile('users.json', []);
         const prescriptions = readJsonFile('prescriptions.json', []);
-        return sendJson(res, 200, { success: true, patients: users, prescriptions });
+        return sendJson(res, 200, { success: true, patients: users.map(sanitizeUser), prescriptions });
       }
 
       // 5. NUEVA PRESCRIPCIÓN CLÍNICA
       if (pathname === '/api/physio/prescribe' && req.method === 'POST') {
+        const sessClinician = getSessionUser(req);
+        if (!sessClinician || !['physio', 'admin'].includes(sessClinician.role)) {
+          return sendJson(res, 403, { success: false, error: 'Solo Fisioterapeutas aprobados o Administradores pueden emitir prescripciones.' });
+        }
         const body = await parseBody(req);
         const { patientEmail, patientName, physioName, diagnosis, exercises } = body;
 
@@ -501,6 +652,10 @@ const server = http.createServer(async (req, res) => {
 
       // 5B. HISTORIAL DE ENTRENAMIENTOS Y PROGRESO DEL ATLETA
       if (pathname === '/api/workouts' && req.method === 'GET') {
+        const sessUser = getSessionUser(req);
+        if (!sessUser) {
+          return sendJson(res, 401, { success: false, error: 'Sesión requerida para consultar historial.' });
+        }
         const emailFilter = (parsedUrl.searchParams.get('email') || '').trim().toLowerCase();
         const workouts = readJsonFile('workouts.json', []);
         const filtered = emailFilter
@@ -510,6 +665,10 @@ const server = http.createServer(async (req, res) => {
       }
 
       if (pathname === '/api/workouts' && req.method === 'POST') {
+        const sessUser = getSessionUser(req);
+        if (!sessUser) {
+          return sendJson(res, 401, { success: false, error: 'Sesión requerida para guardar entrenamientos.' });
+        }
         const body = await parseBody(req);
         const { email, userName, exerciseName, muscle, series, reps, tempo, rpe, eva, durationSec } = body;
         if (!exerciseName) {
@@ -554,6 +713,10 @@ const server = http.createServer(async (req, res) => {
 
       // 5C. PANEL DE ADMINISTRADOR: RESUMEN GENERAL Y REVISIÓN DE FISIOTERAPEUTAS
       if (pathname === '/api/admin/overview' && req.method === 'GET') {
+        const sessAdmin = getSessionUser(req);
+        if (!sessAdmin || sessAdmin.role !== 'admin') {
+          return sendJson(res, 403, { success: false, error: 'Acceso restringido: requiere sesión de Administrador.' });
+        }
         const users = readJsonFile('users.json', []);
         const physios = readJsonFile('physios.json', []);
         const prescriptions = readJsonFile('prescriptions.json', []);
@@ -588,6 +751,10 @@ const server = http.createServer(async (req, res) => {
       }
 
       if (pathname === '/api/admin/physios/review' && req.method === 'POST') {
+        const sessAdmin = getSessionUser(req);
+        if (!sessAdmin || sessAdmin.role !== 'admin') {
+          return sendJson(res, 403, { success: false, error: 'Solo un Administrador autenticado puede revisar documentos de fisioterapeutas.' });
+        }
         const body = await parseBody(req);
         const { physioId, decision, reviewedDocs, rejectionReason, adminName } = body;
         if (!physioId || !['approved', 'rejected'].includes(decision)) {
@@ -660,6 +827,10 @@ const server = http.createServer(async (req, res) => {
       }
 
       if (pathname === '/api/config/integrations' && req.method === 'POST') {
+        const sessAdmin = getSessionUser(req);
+        if (!sessAdmin || sessAdmin.role !== 'admin') {
+          return sendJson(res, 403, { success: false, error: 'Solo el Administrador puede modificar integraciones y el QR de Nequi.' });
+        }
         const body = await parseBody(req);
         const cfg = readJsonFile('config.json', {});
         if (typeof body.supabaseUrl === 'string') cfg.supabaseUrl = body.supabaseUrl.trim();
@@ -692,6 +863,10 @@ const server = http.createServer(async (req, res) => {
       }
 
       if (pathname === '/api/payments/nequi/submit' && req.method === 'POST') {
+        const sessUser = getSessionUser(req);
+        if (!sessUser) {
+          return sendJson(res, 401, { success: false, error: 'Inicia sesión antes de enviar un comprobante Nequi.' });
+        }
         const body = await parseBody(req);
         const { email, userName, plan, receiptRef, receiptFileName } = body;
         const cleanPlan = plan === 'elite' ? 'elite' : 'pro';
@@ -740,11 +915,13 @@ const server = http.createServer(async (req, res) => {
           verified_by: tx.verifiedBy
         }).catch(() => {});
 
+        const updatedUser = user ? sanitizeUser(user) : { id: sessUser.id, email: tx.email, name: tx.userName, role: sessUser.role || 'athlete', plan: cleanPlan };
+        const extraHeaders = sessUser.role === 'admin' ? {} : { 'Set-Cookie': buildSessionCookieHeader(req, updatedUser) };
         return sendJson(res, 200, {
           success: true,
           transaction: tx,
-          user: user || { email: tx.email, name: tx.userName, role: 'athlete', plan: cleanPlan }
-        });
+          user: updatedUser
+        }, extraHeaders);
       }
 
       // Health Check para Render

@@ -98,6 +98,71 @@
 
 <body class="bg-brand-dark text-slate-100 font-sans antialiased min-h-screen flex flex-col selection:bg-brand-cyan selection:text-black">
 
+  <!-- FULL-SCREEN LOGIN GATE (BLOQUEA TODA LA APP HASTA VALIDAR COOKIE DE SESIÓN) -->
+  <div id="appLoginGate" class="fixed inset-0 z-[60] bg-gradient-to-br from-[#131C2E] via-[#172133] to-[#111B2B] flex items-center justify-center p-4 overflow-y-auto">
+    <div class="max-w-lg w-full bg-brand-card border border-cyan-500/35 rounded-3xl p-7 sm:p-9 shadow-2xl text-center space-y-6 relative overflow-hidden">
+      <div class="absolute -top-20 -right-20 w-52 h-52 bg-brand-cyan/15 rounded-full blur-3xl pointer-events-none"></div>
+      <div class="absolute -bottom-20 -left-20 w-52 h-52 bg-brand-emerald/15 rounded-full blur-3xl pointer-events-none"></div>
+
+      <div class="relative z-10 space-y-4">
+        <div class="w-16 h-16 mx-auto rounded-2xl bg-gradient-to-tr from-brand-cyan to-brand-emerald flex items-center justify-center shadow-glow-cyan">
+          <i class="fa-solid fa-dumbbell text-slate-950 text-3xl"></i>
+        </div>
+
+        <div>
+          <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[10px] font-extrabold uppercase tracking-wider bg-cyan-500/15 text-brand-cyan border border-cyan-500/30">
+            <i class="fa-solid fa-cookie-bite"></i> Acceso Exclusivo · Sesión Protegida por Cookie
+          </span>
+          <h1 class="text-3xl sm:text-4xl font-black font-display tracking-wider text-white mt-3">
+            FitHome<span class="text-brand-cyan">.IA</span>
+          </h1>
+          <p class="text-xs uppercase tracking-widest text-slate-400 font-semibold mt-1">
+            Entrena en cada rincón · Biomecánica & Fisioterapia Inteligente
+          </p>
+        </div>
+
+        <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
+          Para entrar a la plataforma, consultar el asistente IA, ver tus gráficas de calorías y macros o acceder al Portal Clínico, debes <strong>iniciar sesión</strong> o <strong>crear tu cuenta</strong>.
+        </p>
+
+        <div class="grid grid-cols-2 gap-2.5 text-left text-[11px] text-slate-300">
+          <div class="p-2.5 rounded-xl bg-slate-950/70 border border-slate-800 flex items-center gap-2">
+            <i class="fa-solid fa-robot text-brand-cyan"></i>
+            <span>Rutinas por edad, peso y estatura</span>
+          </div>
+          <div class="p-2.5 rounded-xl bg-slate-950/70 border border-slate-800 flex items-center gap-2">
+            <i class="fa-solid fa-chart-pie text-brand-emerald"></i>
+            <span>Gráficas de calorías, macros y EVA</span>
+          </div>
+          <div class="p-2.5 rounded-xl bg-slate-950/70 border border-slate-800 flex items-center gap-2">
+            <i class="fa-solid fa-user-doctor text-cyan-300"></i>
+            <span>Fisioterapeutas avalados por Admin</span>
+          </div>
+          <div class="p-2.5 rounded-xl bg-slate-950/70 border border-slate-800 flex items-center gap-2">
+            <i class="fa-solid fa-qrcode text-purple-300"></i>
+            <span>Pagos directos QR Nequi Negocios</span>
+          </div>
+        </div>
+
+        <div class="flex flex-col sm:flex-row gap-3 pt-2">
+          <button type="button" onclick="openAuthModal('login')" class="flex-1 py-3.5 px-5 rounded-xl bg-gradient-to-r from-brand-cyan to-brand-emerald text-slate-950 font-black text-xs sm:text-sm uppercase tracking-wider shadow-glow-cyan hover:opacity-95 transition flex items-center justify-center gap-2">
+            <i class="fa-solid fa-right-to-bracket"></i> Iniciar Sesión
+          </button>
+          <button type="button" onclick="openAuthModal('register')" class="flex-1 py-3.5 px-5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-bold text-xs sm:text-sm uppercase tracking-wider border border-slate-700 transition flex items-center justify-center gap-2">
+            <i class="fa-solid fa-user-plus text-brand-cyan"></i> Crear Cuenta
+          </button>
+        </div>
+
+        <p id="appGateStatusHint" class="text-[11px] text-slate-400">
+          <i class="fa-solid fa-shield-halved text-brand-emerald mr-1"></i> Usamos cookies seguras (<code>HttpOnly</code>) para mantener tu sesión privada por 7 días.
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <!-- CONTENEDOR PROTEGIDO DE TODA LA APLICACIÓN (SOLO VISIBLE CON COOKIE DE SESIÓN VÁLIDA) -->
+  <div id="appProtectedShell" class="hidden flex-col min-h-screen">
+
   <!-- NAVIGATION BAR -->
   <header class="sticky top-0 z-50 backdrop-blur-xl bg-brand-dark/95 border-b border-slate-800/90 shadow-lg shadow-black/20">
     <div class="w-full max-w-[1440px] mx-auto px-4 sm:px-6 h-[72px] flex items-center justify-between gap-4">
@@ -148,20 +213,8 @@
         </a>
       </nav>
 
-      <!-- Right Actions + User Auth Section -->
+      <!-- Right User Auth Section -->
       <div class="flex items-center gap-2.5 shrink-0">
-        <!-- Quick Action Pills -->
-        <div class="hidden md:flex items-center gap-2 border-r border-slate-800 pr-3 mr-0.5">
-          <a href="http://localhost:3000" target="_blank" title="Abrir Presentación Interactiva Pitch (Puerto 3000)" class="px-3 py-1.5 rounded-xl bg-gradient-to-r from-purple-600/25 via-slate-900 to-cyan-500/25 border border-cyan-500/40 text-cyan-200 hover:text-white hover:border-cyan-400 font-bold text-xs flex items-center gap-1.5 transition whitespace-nowrap">
-            <i class="fa-solid fa-chalkboard-user text-brand-cyan"></i>
-            <span>Pitch</span>
-          </a>
-          <a href="/FitHome_IA_Reporte_Ejecutivo.pdf" download="FitHome_IA_Reporte_Ejecutivo.pdf" target="_blank" title="Descargar Reporte Ejecutivo en PDF" class="px-3 py-1.5 rounded-xl bg-gradient-to-r from-emerald-600/25 via-slate-900 to-cyan-500/25 border border-emerald-500/40 text-emerald-200 hover:text-white hover:border-emerald-400 font-bold text-xs flex items-center gap-1.5 transition whitespace-nowrap">
-            <i class="fa-solid fa-file-pdf text-brand-emerald"></i>
-            <span>PDF</span>
-          </a>
-        </div>
-
         <!-- User Auth Section -->
         <div id="navAuthSection" class="flex items-center gap-2.5 shrink-0">
           <button onclick="openAuthModal('login')" class="px-3.5 py-2 text-xs sm:text-sm font-semibold text-slate-200 hover:text-white transition whitespace-nowrap">
@@ -184,8 +237,7 @@
         <a href="#fisioterapia" class="hover:text-brand-cyan flex items-center gap-1.5"><i class="fa-solid fa-heart-pulse text-brand-orange"></i> Fisioterapia</a>
         <a href="#planes" class="hover:text-brand-cyan flex items-center gap-1.5"><i class="fa-solid fa-crown text-brand-purple"></i> Membresías</a>
         <a href="#portal-fisio" class="hover:text-brand-cyan flex items-center gap-1.5 text-cyan-300"><i class="fa-solid fa-user-doctor"></i> Portal Fisio</a>
-        <a href="http://localhost:3000" target="_blank" class="md:hidden text-cyan-300 flex items-center gap-1"><i class="fa-solid fa-chalkboard-user"></i> Pitch</a>
-        <a href="/FitHome_IA_Reporte_Ejecutivo.pdf" download="FitHome_IA_Reporte_Ejecutivo.pdf" target="_blank" class="md:hidden text-emerald-300 flex items-center gap-1"><i class="fa-solid fa-file-pdf"></i> PDF</a>
+        <a href="#panel-admin" class="hover:text-brand-orange flex items-center gap-1.5 text-amber-300"><i class="fa-solid fa-shield-halved"></i> Admin</a>
       </div>
     </div>
   </header>
@@ -1416,10 +1468,12 @@
     </div>
   </footer>
 
+  </div><!-- END #appProtectedShell -->
+
   <!-- ================= MODALS ================= -->
 
   <!-- AUTH MODAL -->
-  <div id="authModal" class="fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-md hidden items-center justify-center p-4">
+  <div id="authModal" class="fixed inset-0 z-[70] bg-slate-950/80 backdrop-blur-md hidden items-center justify-center p-4">
     <div class="bg-brand-card border border-slate-700 rounded-3xl max-w-md w-full p-6 sm:p-8 shadow-2xl relative max-h-[92vh] overflow-y-auto">
       <button onclick="closeAuthModal()" class="absolute top-5 right-5 text-slate-400 hover:text-white text-lg">
         <i class="fa-solid fa-xmark"></i>
@@ -2092,32 +2146,65 @@
       }
     }
 
-    function checkStoredAuth() {
-      const stored = localStorage.getItem('fithome_user');
-      if (stored) {
-        try {
-          STATE.currentUser = JSON.parse(stored);
-          STATE.userPlan = STATE.currentUser.plan || 'principiante';
-          if (STATE.currentUser.age) STATE.userAge = STATE.currentUser.age;
-          if (STATE.currentUser.weight) STATE.userWeight = STATE.currentUser.weight;
-          STATE.userProfile = {
-            age: STATE.currentUser.age || 19,
-            weight: STATE.currentUser.weight || 70,
-            height: STATE.currentUser.height || 175,
-            level: STATE.currentUser.level || 'Principiante',
-            injury: STATE.currentUser.injury || 'Ninguna',
-            goal: STATE.currentGoal || 'Hipertrofia & Fuerza',
-            equipment: 'Corporal'
-          };
-        } catch(e) {
-          STATE.currentUser = null;
+    function updateAppGateUI() {
+      const gate = document.getElementById('appLoginGate');
+      const shell = document.getElementById('appProtectedShell');
+      if (STATE.currentUser) {
+        if (gate) gate.classList.add('hidden');
+        if (shell) {
+          shell.classList.remove('hidden');
+          shell.classList.add('flex');
+        }
+        setTimeout(() => {
+          if (typeof renderAnalyticsCharts === 'function') renderAnalyticsCharts();
+          if (typeof renderPhysioEvaChart === 'function') renderPhysioEvaChart();
+        }, 120);
+      } else {
+        if (gate) gate.classList.remove('hidden');
+        if (shell) {
+          shell.classList.add('hidden');
+          shell.classList.remove('flex');
         }
       }
+    }
+
+    async function checkStoredAuth() {
+      // Validación estricta de sesión mediante Cookie HttpOnly del servidor (/api/auth/me)
+      STATE.currentUser = null;
+      try {
+        const res = await fetch('/api/auth/me', { credentials: 'same-origin' });
+        if (res.ok) {
+          const data = await res.json();
+          if (data.authenticated && data.user) {
+            STATE.currentUser = data.user;
+            STATE.userPlan = data.user.plan || 'principiante';
+            if (data.user.age) STATE.userAge = data.user.age;
+            if (data.user.weight) STATE.userWeight = data.user.weight;
+            STATE.userProfile = {
+              age: data.user.age || 19,
+              weight: data.user.weight || 70,
+              height: data.user.height || 175,
+              level: data.user.level || 'Principiante',
+              injury: data.user.injury || 'Ninguna',
+              goal: STATE.currentGoal || 'Hipertrofia & Fuerza',
+              equipment: 'Corporal'
+            };
+          }
+        }
+      } catch (e) {
+        STATE.currentUser = null;
+      }
+
+      if (!STATE.currentUser) {
+        localStorage.removeItem('fithome_user');
+      }
+      updateAppGateUI();
       updateNavAuthUI();
       updateTierBadgesUI();
       updateChatbotAuthState();
       updateBiometricBarUI();
       if (typeof updateRoleAccessPanels === 'function') updateRoleAccessPanels();
+      if (STATE.currentUser && typeof loadWorkoutHistory === 'function') loadWorkoutHistory();
     }
 
     function updateNavAuthUI() {
@@ -4856,6 +4943,7 @@
       try {
         const res = await fetch('/api/auth/login', {
           method: 'POST',
+          credentials: 'same-origin',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({ email, password })
         });
@@ -4875,11 +4963,13 @@
             equipment: 'Corporal'
           };
           localStorage.setItem('fithome_user', JSON.stringify(data.user));
+          updateAppGateUI();
           updateNavAuthUI();
           updateTierBadgesUI();
           updateChatbotAuthState();
           updateBiometricBarUI();
           updateRoleAccessPanels();
+          loadWorkoutHistory();
           closeAuthModal();
           if (data.user.role === 'admin') {
             document.getElementById('panel-admin')?.scrollIntoView({ behavior: 'smooth' });
@@ -4979,6 +5069,7 @@
           equipment: 'Corporal'
         };
         localStorage.setItem('fithome_user', JSON.stringify(userObj));
+        updateAppGateUI();
         updateNavAuthUI();
         updateTierBadgesUI();
         updateChatbotAuthState();
@@ -4995,6 +5086,7 @@
       try {
         const res = await fetch('/api/auth/register', {
           method: 'POST',
+          credentials: 'same-origin',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({ name, email, password, role, plan, age, weight, height, level: 'Principiante', licenseNumber, specialty, documents })
         });
@@ -5049,15 +5141,19 @@
       }
     }
 
-    function logoutUser() {
+    async function logoutUser() {
+      try {
+        await fetch('/api/auth/logout', { method: 'POST', credentials: 'same-origin' });
+      } catch (e) {}
       STATE.currentUser = null;
       STATE.userPlan = 'principiante';
       localStorage.removeItem('fithome_user');
+      updateAppGateUI();
       updateNavAuthUI();
       updateTierBadgesUI();
       updateChatbotAuthState();
       updateRoleAccessPanels();
-      alert('Has cerrado sesión correctamente. El Asistente IA requerirá inicio de sesión.');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
     // ================= 1. LIVE BIOMECHANICAL TUT METRONOME (WEBAUDIO + VISUAL) =================
@@ -5911,6 +6007,7 @@
       try {
         const res = await fetch('/api/auth/login', {
           method: 'POST',
+          credentials: 'same-origin',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({ email: 'admin@fithome.ia', password: 'admin123' })
         });
@@ -5919,6 +6016,7 @@
           STATE.currentUser = data.user;
           STATE.userPlan = 'elite';
           localStorage.setItem('fithome_user', JSON.stringify(data.user));
+          updateAppGateUI();
           updateNavAuthUI();
           updateTierBadgesUI();
           updateChatbotAuthState();
