@@ -3,7 +3,7 @@ services:
     name: fithome-ia
     runtime: node
     plan: free
-    buildCommand: "echo 'No external build needed - pure Node.js'"
+    buildCommand: "echo 'Ready'"
     startCommand: "node server.js"
     healthCheckPath: /api/health
     envVars:
@@ -12,14 +12,8 @@ services:
       - key: SESSION_SECRET
         generateValue: true
       - key: SUPABASE_URL
-        value: https://gsjrysqncvepkoyeuibz.supabase.co
+        sync: false
       - key: SUPABASE_ANON_KEY
-        value: sb_publishable_V8ldafg03neT8c2IcknlVA_nJ8_v-8H
-      - key: FITHOME_ADMIN_PASSWORD
-        value: admin123
-      - key: NEQUI_BUSINESS_NAME
-        value: FitHome IA · Nequi Negocios
-      - key: NEQUI_PHONE
-        value: "300 000 0000"
+        sync: false
       - key: ELEVENLABS_API_KEY
         sync: false

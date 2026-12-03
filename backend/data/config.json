@@ -1,9 +1,0 @@
-{
-  "elevenlabsApiKey": "",
-  "supabaseUrl": "https://gsjrysqncvepkoyeuibz.supabase.co",
-  "supabaseKey": "sb_publishable_V8ldafg03neT8c2IcknlVA_nJ8_v-8H",
-  "nequiBusinessName": "FitHome IA · Nequi Negocios",
-  "nequiPhone": "300 000 0000",
-  "nequiQrImage": "",
-  "nequiInstructions": "Escanea el código QR desde tu app Nequi, paga el valor exacto del plan y registra tu comprobante."
-}

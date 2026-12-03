@@ -1,16 +1,17 @@
 const https = require('https');
 
-// ================= SUPABASE REST INTEGRATION (ZERO DEPENDENCIES) =================
-function getSupabaseConfig(configObj = {}) {
-  const url = (process.env.SUPABASE_URL || configObj.supabaseUrl || '').trim().replace(/\/+$/, '');
-  const key = (process.env.SUPABASE_SERVICE_KEY || process.env.SUPABASE_ANON_KEY || configObj.supabaseKey || '').trim();
+function getSupabaseConfig() {
+  const url = (process.env.SUPABASE_URL || '').trim().replace(/\/+$/, '');
+  const key = (process.env.SUPABASE_SERVICE_KEY || process.env.SUPABASE_ANON_KEY || '').trim();
   return { url, key, enabled: Boolean(url && key && url.startsWith('https://')) };
 }
 
-function supabaseRequest(configObj, table, method = 'GET', payload = null, query = '') {
+function supabaseRequest(table, method = 'GET', payload = null, query = '', extraPrefer = '') {
   return new Promise((resolve) => {
-    const cfg = getSupabaseConfig(configObj);
-    if (!cfg.enabled) return resolve({ ok: false, skipped: true });
+    const cfg = getSupabaseConfig();
+    if (!cfg.enabled) {
+      return resolve({ ok: false, status: 500, error: 'Base de datos Supabase no configurada en variables de entorno.' });
+    }
 
     try {
       const targetUrl = new URL(`${cfg.url}/rest/v1/${table}${query ? '?' + query : ''}`);
@@ -18,7 +19,7 @@ function supabaseRequest(configObj, table, method = 'GET', payload = null, query
       const headers = {
         'apikey': cfg.key,
         'Content-Type': 'application/json',
-        'Prefer': 'return=representation,resolution=merge-duplicates'
+        'Prefer': extraPrefer || 'return=representation'
       };
       if (cfg.key.startsWith('eyJ')) {
         headers['Authorization'] = `Bearer ${cfg.key}`;
@@ -35,7 +36,7 @@ function supabaseRequest(configObj, table, method = 'GET', payload = null, query
         headers
       }, (res) => {
         let data = '';
-        res.on('data', chunk => data += chunk);
+        res.on('data', chunk => { data += chunk; });
         res.on('end', () => {
           const ok = res.statusCode >= 200 && res.statusCode < 300;
           try {
@@ -45,23 +46,24 @@ function supabaseRequest(configObj, table, method = 'GET', payload = null, query
           }
         });
       });
-      req.on('error', (err) => resolve({ ok: false, error: err.message }));
-      req.setTimeout(6000, () => {
+
+      req.on('error', (err) => resolve({ ok: false, status: 502, error: err.message }));
+      req.setTimeout(8000, () => {
         req.destroy();
-        resolve({ ok: false, error: 'Supabase timeout' });
+        resolve({ ok: false, status: 504, error: 'Supabase timeout' });
       });
+
       if (bodyStr) req.write(bodyStr);
       req.end();
     } catch (err) {
-      resolve({ ok: false, error: err.message });
+      resolve({ ok: false, status: 500, error: err.message });
     }
   });
 }
 
-// ================= SUPABASE AUTH (CORREOS DE CONFIRMACIÓN REALES) =================
-function supabaseAuthRequest(configObj, endpoint, payload = null, query = '') {
+function supabaseAuthRequest(endpoint, payload = null, query = '') {
   return new Promise((resolve) => {
-    const cfg = getSupabaseConfig(configObj);
+    const cfg = getSupabaseConfig();
     if (!cfg.enabled) return resolve({ ok: false, skipped: true });
 
     try {
@@ -86,7 +88,7 @@ function supabaseAuthRequest(configObj, endpoint, payload = null, query = '') {
         headers
       }, (res) => {
         let data = '';
-        res.on('data', chunk => data += chunk);
+        res.on('data', chunk => { data += chunk; });
         res.on('end', () => {
           const ok = res.statusCode >= 200 && res.statusCode < 300;
           try {
@@ -96,11 +98,13 @@ function supabaseAuthRequest(configObj, endpoint, payload = null, query = '') {
           }
         });
       });
+
       req.on('error', (err) => resolve({ ok: false, error: err.message }));
       req.setTimeout(8000, () => {
         req.destroy();
         resolve({ ok: false, error: 'Supabase Auth timeout' });
       });
+
       if (bodyStr) req.write(bodyStr);
       req.end();
     } catch (err) {
@@ -109,31 +113,41 @@ function supabaseAuthRequest(configObj, endpoint, payload = null, query = '') {
   });
 }
 
-// ================= NEQUI PARA NEGOCIOS (QR EMPRESARIAL COLOMBIA) =================
-function getNequiConfig(configObj = {}) {
-  const businessName = (process.env.NEQUI_BUSINESS_NAME || configObj.nequiBusinessName || 'FitHome IA · Nequi Negocios').trim();
-  const phoneNumber = (process.env.NEQUI_PHONE || configObj.nequiPhone || '300 000 0000').trim();
-  const qrImage = (process.env.NEQUI_QR_IMAGE || configObj.nequiQrImage || '').trim();
-  const instructions = (configObj.nequiInstructions || 'Escanea el código QR desde tu app Nequi (Negocios), realiza el pago exacto en COP y adjunta el número de comprobante o captura.').trim();
+async function getAppSettings() {
+  const res = await supabaseRequest('app_settings', 'GET', null, 'select=key,value');
+  const map = {};
+  if (res.ok && Array.isArray(res.data)) {
+    res.data.forEach(row => { map[row.key] = row.value; });
+  }
   return {
-    businessName,
-    phoneNumber,
-    qrImage,
-    hasCustomQr: Boolean(qrImage),
-    instructions
+    nequi: {
+      businessName: map.nequi_business_name || '',
+      phoneNumber: map.nequi_phone || '',
+      qrImage: map.nequi_qr_image || '',
+      hasCustomQr: Boolean(map.nequi_qr_image),
+      instructions: map.nequi_instructions || ''
+    },
+    prices: {
+      pro: Number(map.plan_pro_cop) || 40000,
+      elite: Number(map.plan_elite_cop) || 80000
+    }
   };
 }
 
-function getPlanAmountCOP(plan) {
-  if (plan === 'elite') return 80000;
-  if (plan === 'pro') return 40000;
-  return 0;
+async function upsertAppSetting(key, value) {
+  return supabaseRequest(
+    'app_settings',
+    'POST',
+    { key, value: String(value ?? ''), updated_at: new Date().toISOString() },
+    'on_conflict=key',
+    'return=representation,resolution=merge-duplicates'
+  );
 }
 
 module.exports = {
   getSupabaseConfig,
   supabaseRequest,
   supabaseAuthRequest,
-  getNequiConfig,
-  getPlanAmountCOP
+  getAppSettings,
+  upsertAppSetting
 };

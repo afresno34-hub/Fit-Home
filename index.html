@@ -111,7 +111,7 @@
 
         <div>
           <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[10px] font-extrabold uppercase tracking-wider bg-cyan-500/15 text-brand-cyan border border-cyan-500/30">
-            <i class="fa-solid fa-cookie-bite"></i> Acceso Exclusivo · Sesión Protegida por Cookie
+            <i class="fa-solid fa-shield-halved"></i> Acceso Exclusivo · Sesión Segura
           </span>
           <h1 class="text-3xl sm:text-4xl font-black font-display tracking-wider text-white mt-3">
             FitHome<span class="text-brand-cyan">.IA</span>
@@ -154,7 +154,7 @@
         </div>
 
         <p id="appGateStatusHint" class="text-[11px] text-slate-400">
-          <i class="fa-solid fa-shield-halved text-brand-emerald mr-1"></i> Usamos cookies seguras (<code>HttpOnly</code>) para mantener tu sesión privada por 7 días.
+          <i class="fa-solid fa-shield-halved text-brand-emerald mr-1"></i> Tu sesión se mantiene protegida de forma segura durante 7 días.
         </p>
       </div>
     </div>
@@ -331,10 +331,7 @@
                   Coach Alex · Fuerza & Biomecánica
                 </span>
                 <div class="flex items-center gap-1.5">
-                  <button onclick="openElevenLabsModal()" title="Configuración de Voz ElevenLabs" class="w-9 h-9 rounded-full bg-slate-900/80 hover:bg-purple-600 text-purple-300 hover:text-white border border-purple-500/40 flex items-center justify-center transition-colors">
-                    <i class="fa-solid fa-sliders text-xs"></i>
-                  </button>
-                  <button onclick="speakCoachIntro()" title="Escuchar voz oficial" class="w-9 h-9 rounded-full bg-slate-900/80 hover:bg-brand-cyan text-brand-cyan hover:text-brand-dark border border-cyan-500/40 flex items-center justify-center transition-colors">
+                  <button onclick="speakCoachIntro()" title="Escuchar voz del coach" class="w-9 h-9 rounded-full bg-slate-900/80 hover:bg-brand-cyan text-brand-cyan hover:text-brand-dark border border-cyan-500/40 flex items-center justify-center transition-colors">
                     <i class="fa-solid fa-volume-high text-xs"></i>
                   </button>
                 </div>
@@ -404,10 +401,6 @@
 
               <!-- Controls -->
               <div class="flex items-center gap-2">
-                <button onclick="openElevenLabsModal()" class="px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-purple-950/80 border border-purple-500/30 text-purple-300 hover:text-purple-200 text-xs font-semibold flex items-center gap-1.5 transition" title="Configuración de Voces ElevenLabs">
-                  <i class="fa-solid fa-microphone-lines text-xs text-brand-cyan"></i>
-                  <span class="hidden sm:inline">ElevenLabs</span>
-                </button>
                 <button id="btnVoiceToggle" onclick="toggleVoiceOutput()" class="p-2 rounded-lg bg-slate-800 text-slate-300 hover:text-brand-cyan hover:bg-slate-700 transition" title="Activar/Silenciar voz">
                   <i class="fa-solid fa-volume-high text-sm"></i>
                 </button>
@@ -1260,25 +1253,20 @@
       </div>
     </section>
 
-    <!-- SECTION 7: ADMINISTRATOR PANEL (VERIFICACIÓN DE PAPELES + NEQUI NEGOCIOS QR + SUPABASE) -->
+    <!-- SECTION 7: ADMINISTRATOR PANEL -->
     <section id="panel-admin" class="py-16 border-b border-slate-800 bg-gradient-to-b from-brand-dark via-slate-900/40 to-brand-dark">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="flex flex-col md:flex-row md:items-end justify-between mb-8 gap-4">
           <div>
             <span class="px-3 py-1 rounded-full text-[11px] font-extrabold uppercase tracking-wider bg-amber-500/15 text-amber-300 border border-amber-500/30">
-              <i class="fa-solid fa-shield-halved mr-1"></i> Gobierno Clínico, Finanzas & Cloud
+              <i class="fa-solid fa-shield-halved mr-1"></i> Gobierno Clínico & Pagos
             </span>
             <h2 class="text-3xl font-extrabold font-display text-white mt-2">
               Panel de Administrador FitHome IA
             </h2>
             <p class="text-slate-400 text-sm mt-1">
-              Revisa y aprueba los documentos legales de fisioterapeutas, audita pagos por QR de Nequi para Negocios y administra Supabase.
+              Revisa y aprueba los documentos legales de fisioterapeutas y gestiona tu QR de Nequi para Negocios.
             </p>
-          </div>
-          <div class="flex items-center gap-2">
-            <button onclick="quickAdminDemoLogin()" class="px-4 py-2 rounded-xl bg-amber-500/20 hover:bg-amber-500 text-amber-200 hover:text-slate-950 border border-amber-500/40 font-bold text-xs transition flex items-center gap-1.5">
-              <i class="fa-solid fa-key"></i> Acceso Rápido Admin
-            </button>
           </div>
         </div>
 
@@ -1289,14 +1277,11 @@
           </div>
           <h3 class="text-xl font-black text-white font-display">Zona Exclusiva de Administración</h3>
           <p class="text-xs sm:text-sm text-slate-300">
-            Inicia sesión con la cuenta de Administrador (<code class="text-brand-cyan">admin@fithome.ia</code> / <code class="text-brand-cyan">admin123</code>) para revisar los papeles subidos por los fisioterapeutas, cargar tu QR de Nequi para Negocios y verificar Supabase.
+            Esta sección está reservada únicamente para cuentas con rol de Administrador. Inicia sesión con tus credenciales administrativas para revisar documentos de fisioterapeutas y configurar el QR de Nequi para Negocios.
           </p>
           <div class="flex flex-wrap justify-center gap-3 pt-1">
-            <button onclick="quickAdminDemoLogin()" class="px-5 py-2.5 rounded-xl bg-gradient-to-r from-amber-400 to-orange-500 text-slate-950 font-black text-xs uppercase tracking-wider hover:opacity-95 transition">
-              <i class="fa-solid fa-shield-halved mr-1.5"></i> Entrar como Administrador
-            </button>
-            <button onclick="openAuthModal('login')" class="px-5 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-bold text-xs border border-slate-700 transition">
-              Iniciar Sesión Manual
+            <button onclick="openAuthModal('login')" class="px-5 py-2.5 rounded-xl bg-gradient-to-r from-amber-400 to-orange-500 text-slate-950 font-black text-xs uppercase tracking-wider hover:opacity-95 transition">
+              <i class="fa-solid fa-shield-halved mr-1.5"></i> Iniciar Sesión Administrativa
             </button>
           </div>
         </div>
@@ -1332,7 +1317,7 @@
               <i class="fa-solid fa-qrcode mr-1.5"></i> Pagos Nequi QR & Gráficas
             </button>
             <button type="button" onclick="switchAdminTab('integrations')" id="adminTabBtnIntegrations" class="px-4 py-2 rounded-xl text-xs font-bold text-slate-300 hover:text-white transition">
-              <i class="fa-solid fa-database mr-1.5"></i> Supabase & QR Nequi Negocios
+              <i class="fa-solid fa-qrcode mr-1.5"></i> Configurar QR Nequi Negocios
             </button>
           </div>
 
@@ -1367,61 +1352,46 @@
             </div>
           </div>
 
-          <!-- TAB 3: INTEGRACIONES SUPABASE & QR NEQUI PARA NEGOCIOS -->
-          <div id="adminTabIntegrations" class="hidden grid grid-cols-1 lg:grid-cols-12 gap-6">
-            <form onsubmit="saveIntegrationsConfig(event)" class="lg:col-span-6 bg-brand-card rounded-3xl border border-slate-700/70 p-6 space-y-4">
+          <!-- TAB 3: CONFIGURACIÓN DE QR NEQUI PARA NEGOCIOS -->
+          <div id="adminTabIntegrations" class="hidden max-w-2xl">
+            <form onsubmit="saveIntegrationsConfig(event)" class="bg-brand-card rounded-3xl border border-slate-700/70 p-6 space-y-4">
               <div class="flex items-center justify-between border-b border-slate-800 pb-3">
                 <h3 class="text-sm font-bold text-white flex items-center gap-2">
-                  <i class="fa-solid fa-plug text-brand-emerald"></i> Supabase & QR Nequi Negocios
+                  <i class="fa-solid fa-qrcode text-purple-300"></i> QR de Nequi para Negocios
                 </h3>
-                <div class="flex gap-1.5 text-[10px] font-bold">
-                  <span id="badgeSupabaseStatus" class="px-2 py-0.5 rounded bg-slate-900 border border-slate-700 text-slate-300">Supabase: Conectado</span>
-                  <span id="badgeNequiStatus" class="px-2 py-0.5 rounded bg-purple-500/20 border border-purple-500/40 text-purple-300">Nequi QR: Activo</span>
+                <span id="badgeNequiStatus" class="text-[10px] font-bold px-2.5 py-0.5 rounded bg-purple-500/20 border border-purple-500/40 text-purple-300">Nequi QR: Activo</span>
+              </div>
+
+              <div class="space-y-3 text-xs">
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                  <div>
+                    <label class="block text-[10px] font-bold text-slate-300 uppercase mb-1">Nombre del Comercio</label>
+                    <input type="text" id="cfgNequiBusiness" placeholder="Nombre del comercio" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-white">
+                  </div>
+                  <div>
+                    <label class="block text-[10px] font-bold text-slate-300 uppercase mb-1">Celular Nequi Negocios</label>
+                    <input type="text" id="cfgNequiPhone" placeholder="Número celular Nequi" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-white">
+                  </div>
                 </div>
-              </div>
-
-              <div class="space-y-2.5 text-xs">
-                <span class="text-[11px] font-extrabold text-brand-emerald uppercase block">1. Base de Datos Supabase (PostgreSQL)</span>
-                <input type="url" id="cfgSupabaseUrl" placeholder="https://tu-proyecto.supabase.co" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-white">
-                <input type="password" id="cfgSupabaseKey" placeholder="Publishable / Service Role Key de Supabase" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-white">
-              </div>
-
-              <div class="space-y-2.5 text-xs pt-2 border-t border-slate-800">
-                <span class="text-[11px] font-extrabold text-purple-300 uppercase block">2. Tu QR de Nequi para Negocios</span>
-                <div class="grid grid-cols-2 gap-2">
-                  <input type="text" id="cfgNequiBusiness" placeholder="Nombre del comercio (Ej. FitHome IA)" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-white">
-                  <input type="text" id="cfgNequiPhone" placeholder="Celular Nequi (Ej. 300 123 4567)" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-white">
+                <div>
+                  <label class="block text-[10px] font-bold text-slate-300 uppercase mb-1">Instrucciones de Pago para Atletas</label>
+                  <textarea id="cfgNequiInstructions" rows="2" placeholder="Instrucciones para escanear el QR y enviar comprobante" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-white"></textarea>
                 </div>
                 <div>
                   <label class="block text-[10px] font-bold text-slate-300 uppercase mb-1">Subir imagen oficial de tu QR Nequi Negocios (PNG/JPG)</label>
                   <input type="file" id="cfgNequiQrFile" accept="image/*" onchange="handleNequiQrFileSelect(event)" class="w-full text-[11px] text-slate-300 file:mr-2 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:bg-purple-600/30 file:text-purple-200 file:font-bold">
                 </div>
-                <div id="adminNequiQrPreviewBox" class="hidden p-2 rounded-xl bg-slate-950 border border-purple-500/40 flex items-center gap-3">
+                <div id="adminNequiQrPreviewBox" class="hidden p-3 rounded-xl bg-slate-950 border border-purple-500/40 flex items-center gap-3">
                   <img id="adminNequiQrPreviewImg" src="" alt="Vista previa QR Nequi" class="w-16 h-16 rounded-lg object-contain bg-white p-1">
                   <span class="text-[11px] text-purple-200">QR cargado y listo. Pulsa <strong>Guardar Configuración</strong> para publicarlo a todos los atletas.</span>
                 </div>
               </div>
 
               <button type="submit" class="w-full py-2.5 rounded-xl bg-gradient-to-r from-brand-emerald to-brand-cyan text-slate-950 font-black text-xs uppercase tracking-wider hover:opacity-95 transition">
-                Guardar Configuración
+                Guardar Configuración de Pago
               </button>
               <div id="integrationsAlert" class="hidden text-xs p-2.5 rounded-xl font-semibold"></div>
             </form>
-
-            <div class="lg:col-span-6 bg-brand-card rounded-3xl border border-slate-700/70 p-6 space-y-3 flex flex-col">
-              <div class="flex items-center justify-between">
-                <h3 class="text-sm font-bold text-white flex items-center gap-2">
-                  <i class="fa-solid fa-code text-brand-cyan"></i> Esquema SQL en Supabase
-                </h3>
-                <button type="button" onclick="copySupabaseSchema()" class="px-3 py-1 rounded-lg bg-cyan-500/20 text-brand-cyan border border-cyan-500/40 text-xs font-bold hover:bg-cyan-500 hover:text-slate-950 transition">
-                  <i class="fa-solid fa-copy mr-1"></i> Copiar SQL
-                </button>
-              </div>
-              <p class="text-[11px] text-slate-400">
-                Tablas activas en Supabase: <code>users</code>, <code>physios</code>, <code>workouts</code>, <code>prescriptions</code> y <code>nequi_payments</code>:
-              </p>
-              <pre id="supabaseSqlPreview" class="flex-grow max-h-64 overflow-auto custom-scrollbar p-3 rounded-xl bg-slate-950 border border-slate-800 text-[10px] font-mono text-emerald-300 leading-relaxed">Cargando esquema SQL...</pre>
-            </div>
           </div>
         </div>
       </div>
@@ -1501,22 +1471,6 @@
         <button type="submit" class="w-full py-3 bg-gradient-to-r from-brand-cyan to-brand-emerald text-brand-dark font-extrabold text-sm uppercase tracking-wider rounded-xl shadow-glow-cyan hover:opacity-95 transition">
           Entrar a FitHome IA
         </button>
-
-        <!-- Accesos Rápidos de Demostración por Rol -->
-        <div class="pt-3 border-t border-slate-800 space-y-2">
-          <span class="text-[10px] font-bold uppercase text-slate-400 block text-center">Pruebas Rápidas por Rol (Admin / Fisioterapeuta):</span>
-          <div class="grid grid-cols-3 gap-1.5 text-[10px]">
-            <button type="button" onclick="fillDemoCredentials('admin@fithome.ia', 'admin123')" class="p-2 rounded-lg bg-amber-500/15 border border-amber-500/40 text-amber-300 font-bold hover:bg-amber-500/25 transition">
-              🛡️ Admin
-            </button>
-            <button type="button" onclick="fillDemoCredentials('fisio@fithome.com', '123456')" class="p-2 rounded-lg bg-emerald-500/15 border border-emerald-500/40 text-emerald-300 font-bold hover:bg-emerald-500/25 transition">
-              🩺 Fisio OK
-            </button>
-            <button type="button" onclick="fillDemoCredentials('pendiente@fithome.com', '123456')" class="p-2 rounded-lg bg-orange-500/15 border border-orange-500/40 text-orange-300 font-bold hover:bg-orange-500/25 transition">
-              ⏳ Pendiente
-            </button>
-          </div>
-        </div>
       </form>
 
       <!-- REGISTER FORM -->
@@ -1641,9 +1595,7 @@
         <div>
           <label class="block text-xs font-bold text-slate-300 uppercase mb-1">Seleccionar Paciente / Usuario</label>
           <select id="prescribePatientSelect" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-4 py-2.5 text-xs text-white">
-            <option value="Carlos Gómez">Carlos Gómez (Lumbalgia L5-S1 · Plan Elite)</option>
-            <option value="María López">María López (Tendinopatía rotuliana · Plan Elite)</option>
-            <option value="Javier Ramos">Javier Ramos (Pinzamiento de hombro · Plan Elite)</option>
+            <option value="">Cargando pacientes desde base de datos...</option>
           </select>
         </div>
 
@@ -1720,390 +1672,63 @@
       currentExercise: null
     };
 
-    // Database with Correct vs Incorrect Videos and Cues
-    const EXERCISE_CATALOG = [
-      // HOMBROS
-      {
-        id: 'h1',
-        name: 'Press Militar de Hombros con Mancuernas',
-        muscle: 'Hombros',
-        level: 'Intermedio',
-        requiredTier: 'pro',
-        series: '4',
-        reps: '10-12',
-        rest: '60s',
-        tempo: '3-1-1',
-        icon: 'fa-hand-back-fist',
-        videoCorrect: 'https://www.youtube-nocookie.com/embed/9oF_9oWj7f8?rel=0',
-        videoIncorrect: 'https://www.youtube-nocookie.com/embed/G6gY9U1o5cM?rel=0',
-        correct: 'Codos ligeramente adelantados respecto a la línea coronal (plano escapular), empuja vertical sin arquear la espalda baja.',
-        incorrect: 'Abrir los codos en 180° forzando el manguito rotador y arquear la zona lumbar hacia atrás.',
-        desc: 'Desarrolla deltoides anterior y lateral protegiendo la cápsula articular del hombro.'
-      },
-      {
-        id: 'h2',
-        name: 'Elevaciones Laterales con Pausa Isométrica',
-        muscle: 'Hombros',
-        level: 'Principiante',
-        requiredTier: 'principiante',
-        series: '3',
-        reps: '12-15',
-        rest: '60s',
-        tempo: '3-1-2',
-        icon: 'fa-hands-asl-interpreting',
-        videoCorrect: 'https://www.youtube-nocookie.com/embed/9oF_9oWj7f8?rel=0',
-        videoIncorrect: 'https://www.youtube-nocookie.com/embed/G6gY9U1o5cM?rel=0',
-        correct: 'Eleva los brazos hasta la altura de los hombros con los meñiques ligeramente por encima de los pulgares.',
-        incorrect: 'Balancear el torso para tomar inercia o encoger los trapecios hacia las orejas.',
-        desc: 'Aislamiento supremo del deltoides medio para ensanchar el torso.'
-      },
+    // Dynamic datasets hydrated exclusively from the database API
+    let EXERCISE_CATALOG = [];
+    let PATIENTS_LIST = [];
+    let REHAB_PROTOCOLS = {};
 
-      // BRAZOS (BÍCEPS & TRÍCEPS)
-      {
-        id: 'b1',
-        name: 'Curl de Bíceps con Tempo Excéntrico (TUT 3s)',
-        muscle: 'Brazos',
-        level: 'Principiante',
-        requiredTier: 'principiante',
-        series: '3',
-        reps: '10-12',
-        rest: '60s',
-        tempo: '3-1-1',
-        icon: 'fa-dumbbell',
-        videoCorrect: 'https://www.youtube-nocookie.com/embed/ykJmrZ5v0Oo?rel=0',
-        videoIncorrect: 'https://www.youtube-nocookie.com/embed/zO2c3wS6J4E?rel=0',
-        correct: 'Codos fijos pegados a los costados, supinación completa de muñeca y 3 segundos controlados en la bajada.',
-        incorrect: 'Balancear la cadera y despegar los codos hacia adelante restando tensión al bíceps.',
-        desc: 'Máxima tensión en el pico del bíceps braquial sin compensación lumbar.'
-      },
-      {
-        id: 'b2',
-        name: 'Fondos de Tríceps en Paralelas / Silla',
-        muscle: 'Brazos',
-        level: 'Intermedio',
-        requiredTier: 'pro',
-        series: '3',
-        reps: '12-15',
-        rest: '60s',
-        tempo: '3-1-2',
-        icon: 'fa-person-falling',
-        videoCorrect: 'https://www.youtube-nocookie.com/embed/0326dy_-CzM?rel=0',
-        videoIncorrect: 'https://www.youtube-nocookie.com/embed/v9S5i2d_w1I?rel=0',
-        correct: 'Baja flexionando codos hacia atrás cerca del torso hasta 90°, extiende con fuerza de tríceps.',
-        incorrect: 'Separar los codos en exceso o dejar que los hombros se adelanten en rotación interna forzada.',
-        desc: 'Sobrecarga de las tres cabezas del tríceps con peso corporal o lastre.'
-      },
+    // ================= CATALOG & CLINICAL DATA LOADED FROM DATABASE =================
+    async function loadAppCatalogFromDB() {
+      try {
+        const res = await fetch('/api/catalog', { credentials: 'same-origin' });
+        if (!res.ok) return;
+        const data = await res.json();
+        if (data.success) {
+          EXERCISE_CATALOG = Array.isArray(data.exercises) ? data.exercises : [];
+          REHAB_PROTOCOLS = data.rehabProtocols || {};
+          if (EXERCISE_CATALOG.length > 0 && !STATE.currentExercise) {
+            STATE.currentExercise = EXERCISE_CATALOG[0];
+          }
+          updateVideoDisplay();
+          renderExerciseCatalog();
+          updateRehabProtocol();
+        }
+      } catch (e) {}
+    }
 
-      // CORE & ABDOMEN
-      {
-        id: 'core1',
-        name: 'Plancha Isométrica con Protracción Escapular',
-        muscle: 'Core',
-        level: 'Principiante',
-        requiredTier: 'principiante',
-        series: '3',
-        reps: '40s isométrico',
-        rest: '60s',
-        tempo: 'Isométrico',
-        icon: 'fa-shield-halved',
-        videoCorrect: 'https://www.youtube-nocookie.com/embed/ASdvN_XEl_c?rel=0',
-        videoIncorrect: 'https://www.youtube-nocookie.com/embed/6i2xS7A8Bfc?rel=0',
-        correct: 'Glúteos y abdomen fuertemente apretados, empuja el suelo separando escápulas (protracción activa).',
-        incorrect: 'Dejar caer la cadera hacia el suelo o arquear la zona lumbar (colapso de pelvis).',
-        desc: 'Construye estabilidad lumbopélvica y resistencia en el transverso del abdomen.'
-      },
-
-      // FULL BODY (CUERPO COMPLETO)
-      {
-        id: 'fb1',
-        name: 'Complejo Funcional: Sentadilla + Press + Core',
-        muscle: 'Full Body',
-        level: 'Intermedio',
-        requiredTier: 'pro',
-        series: '4',
-        reps: '10 repeticiones completas',
-        rest: '75s',
-        tempo: '3-1-1',
-        icon: 'fa-fire',
-        videoCorrect: 'https://www.youtube-nocookie.com/embed/MeIiIdhvXT4?rel=0',
-        videoIncorrect: 'https://www.youtube-nocookie.com/embed/U3HlEF_E9fo?rel=0',
-        correct: 'Sentadilla profunda controlada y, al subir con fuerza de cadera, empuja las mancuernas en press vertical coordinado.',
-        incorrect: 'Descoordinar el movimiento, despegar talones y curvar la columna al empujar.',
-        desc: 'Activación simultánea de tren inferior, torso y core con alto consumo calórico.'
-      },
-
-      // PIERNAS
-      {
-        id: 'p1',
-        name: 'Sentadilla al Aire con Apoyo',
-        muscle: 'Piernas',
-        level: 'Principiante',
-        requiredTier: 'principiante',
-        series: '3',
-        reps: '10-12',
-        rest: '90s',
-        tempo: '3-1-2',
-        icon: 'fa-person-running',
-        videoCorrect: 'https://www.youtube-nocookie.com/embed/gcNh17Ckjgg?rel=0',
-        videoIncorrect: 'https://www.youtube-nocookie.com/embed/U3HlEF_E9fo?rel=0',
-        correct: 'Pies al ancho de hombros, talones firmes en el suelo, cadera hacia atrás y rodillas alineadas con los dedos.',
-        incorrect: 'Colapso de rodillas hacia adentro (valgo dinámico), despegar talones y curvar la espalda baja.',
-        desc: 'Construye la base motora del tren inferior sin estrés articular.'
-      },
-      {
-        id: 'p2',
-        name: 'Sentadilla Goblet con Pausa',
-        muscle: 'Piernas',
-        level: 'Intermedio',
-        requiredTier: 'pro',
-        series: '4',
-        reps: '8-10',
-        rest: '60s',
-        tempo: '3-2-1',
-        icon: 'fa-dumbbell',
-        videoCorrect: 'https://www.youtube-nocookie.com/embed/MeIiIdhvXT4?rel=0',
-        videoIncorrect: 'https://www.youtube-nocookie.com/embed/U3HlEF_E9fo?rel=0',
-        correct: 'Mancuerna pegada al pecho, torso erguido, pausa de 2 segundos en paralelo manteniendo tensión en cuádriceps.',
-        incorrect: 'Dejar caer el torso hacia adelante, perder la retracción escapular y rebotar al fondo.',
-        desc: 'Sobrecarga anterior que activa cuádriceps y demanda estabilización del core.'
-      },
-      {
-        id: 'p3',
-        name: 'Pistol Squat Asistida (Pata de Gallo)',
-        muscle: 'Piernas',
-        level: 'Profesional',
-        requiredTier: 'elite',
-        series: '4',
-        reps: '6-8 / pierna',
-        rest: '45s',
-        tempo: '4-0-1',
-        icon: 'fa-bolt',
-        videoCorrect: 'https://www.youtube-nocookie.com/embed/vq5-vdgJc0I?rel=0',
-        videoIncorrect: 'https://www.youtube-nocookie.com/embed/U3HlEF_E9fo?rel=0',
-        correct: 'Baja en control absoluto a una pierna, tronco ligeramente inclinado en bloque, pierna contraria extendida al frente.',
-        incorrect: 'Desalineación patelar severa hacia adentro y dejarse caer por falta de fuerza excéntrica.',
-        desc: 'Demanda extrema de fuerza unilateral, equilibrio y movilidad de tobillo.'
-      },
-
-      // PECHO
-      {
-        id: 'c1',
-        name: 'Flexiones Inclinadas en Mesa/Pared',
-        muscle: 'Pecho',
-        level: 'Principiante',
-        requiredTier: 'principiante',
-        series: '3',
-        reps: '10-12',
-        rest: '90s',
-        tempo: '3-1-1',
-        icon: 'fa-hand-fist',
-        videoCorrect: 'https://www.youtube-nocookie.com/embed/IODxDxX7oi4?rel=0',
-        videoIncorrect: 'https://www.youtube-nocookie.com/embed/v9S5i2d_w1I?rel=0',
-        correct: 'Codos a 45 grados respecto al torso, cuerpo recto en plancha isométrica, empuje pectoral completo.',
-        incorrect: 'Abrir los codos a 90 grados en cruz (riesgo severo de pinzamiento de hombro) y dejar caer la pelvis.',
-        desc: 'Permite dominar el empuje horizontal reduciendo la carga corporal.'
-      },
-      {
-        id: 'c2',
-        name: 'Flexiones Clásicas con Déficit de Tempo',
-        muscle: 'Pecho',
-        level: 'Intermedio',
-        requiredTier: 'pro',
-        series: '4',
-        reps: '10-12',
-        rest: '60s',
-        tempo: '4-1-1',
-        icon: 'fa-hand-back-fist',
-        videoCorrect: 'https://www.youtube-nocookie.com/embed/IODxDxX7oi4?rel=0',
-        videoIncorrect: 'https://www.youtube-nocookie.com/embed/v9S5i2d_w1I?rel=0',
-        correct: 'Pecho toca suavemente el suelo, escápulas retraídas en la bajada y protracción activa al bloquear arriba.',
-        incorrect: 'Hiperextender el cuello buscando el suelo con la barbilla y arquear la zona lumbar (hiperlordosis).',
-        desc: 'Mayor tiempo bajo tensión para hipertrofia de pectorales y tríceps.'
-      },
-      {
-        id: 'c3',
-        name: 'Flexiones Arqueras Explosivas',
-        muscle: 'Pecho',
-        level: 'Profesional',
-        requiredTier: 'elite',
-        series: '4',
-        reps: '8 por lado',
-        rest: '45s',
-        tempo: '3-0-X',
-        icon: 'fa-fire-flame-curved',
-        videoCorrect: 'https://www.youtube-nocookie.com/embed/8o3jYl1sB2c?rel=0',
-        videoIncorrect: 'https://www.youtube-nocookie.com/embed/v9S5i2d_w1I?rel=0',
-        correct: 'Extiende un brazo lateralmente mientras el brazo activo flexiona concentrando toda la carga en el pectoral.',
-        incorrect: 'Girar la pelvis de lado perdiendo la tensión del core y forzar la articulación de la muñeca.',
-        desc: 'Entrenamiento asimétrico avanzado para máximo reclutamiento miofibrilar.'
-      },
-
-      // ESPALDA
-      {
-        id: 'e1',
-        name: 'Remo Invertido con Apoyo de Pies',
-        muscle: 'Espalda',
-        level: 'Principiante',
-        requiredTier: 'principiante',
-        series: '3',
-        reps: '10-12',
-        rest: '90s',
-        tempo: '3-1-2',
-        icon: 'fa-arrows-left-right-to-line',
-        videoCorrect: 'https://www.youtube-nocookie.com/embed/roCP6wCXPqo?rel=0',
-        videoIncorrect: 'https://www.youtube-nocookie.com/embed/zO2c3wS6J4E?rel=0',
-        correct: 'Inicia la tracción juntando escápulas y llevando los codos pegados al cuerpo hacia atrás.',
-        incorrect: 'Tirar con el cuello hacia adelante o encoger los hombros hacia las orejas compensando con trapecio superior.',
-        desc: 'Fortalece la cadena posterior y corrige la postura encorvada del trabajo diario.'
-      },
-      {
-        id: 'e2',
-        name: 'Remo Unilateral con Mancuerna',
-        muscle: 'Espalda',
-        level: 'Intermedio',
-        requiredTier: 'pro',
-        series: '4',
-        reps: '10-12 / brazo',
-        rest: '60s',
-        tempo: '3-1-1',
-        icon: 'fa-dumbbell',
-        videoCorrect: 'https://www.youtube-nocookie.com/embed/roCP6wCXPqo?rel=0',
-        videoIncorrect: 'https://www.youtube-nocookie.com/embed/zO2c3wS6J4E?rel=0',
-        correct: 'Espalda completamente recta y paralela al banco, tracciona llevando el codo hacia el bolsillo.',
-        incorrect: 'Rotar el torso bruscamente para levantar peso con inercia y curvar la columna lumbar.',
-        desc: 'Aislamiento de dorsal ancho y romboides con apoyo lumbar seguro.'
-      },
-
-      // REHABILITACIÓN ESPECÍFICA (TERAPÉUTICOS)
-      {
-        id: 'r_rodilla',
-        name: 'Extensión Isométrica de Cuádriceps (Rehab Rodilla)',
-        muscle: 'Piernas',
-        level: 'Rehabilitación',
-        requiredTier: 'principiante',
-        series: '3',
-        reps: '30s isométrico',
-        rest: '60s',
-        tempo: 'Isométrico',
-        icon: 'fa-heart-pulse',
-        videoCorrect: 'https://www.youtube-nocookie.com/embed/q0J6h6e1r-E?rel=0',
-        videoIncorrect: 'https://www.youtube-nocookie.com/embed/V6_V2GqG_tA?rel=0',
-        correct: 'Coloca una toalla enrollada bajo la rodilla, presiona suavemente contrayendo el cuádriceps sin mover la articulación.',
-        incorrect: 'Realizar extensiones bruscas con impacto o peso en tobillo que pincen el tendón rotuliano.',
-        desc: 'Reactiva el vasto medial oblicuo y descomprime la articulación patelofemoral.'
-      },
-      {
-        id: 'r_lumbar',
-        name: 'Descompresión Lumbar & Bird-Dog (Rehab Espalda)',
-        muscle: 'Core',
-        level: 'Rehabilitación',
-        requiredTier: 'principiante',
-        series: '3',
-        reps: '8 por lado',
-        rest: '60s',
-        tempo: '4-2-2',
-        icon: 'fa-shield-halved',
-        videoCorrect: 'https://www.youtube-nocookie.com/embed/4BOTvaZXCpI?rel=0',
-        videoIncorrect: 'https://www.youtube-nocookie.com/embed/6i2xS7A8Bfc?rel=0',
-        correct: 'En cuatro apoyos, extiende brazo y pierna opuesta manteniendo la columna lumbar neutra e inmóvil.',
-        incorrect: 'Arquear la espalda hacia abajo (hiperlordosis) y levantar la pierna por encima de la línea del torso.',
-        desc: 'El ejercicio de oro para estabilizar vértebras lumbares sin compresión en discos L4-L5/S1.'
-      },
-      {
-        id: 'r_hombro',
-        name: 'Rotación Externa con Banda (Rehab Manguito Rotador)',
-        muscle: 'Hombros',
-        level: 'Rehabilitación',
-        requiredTier: 'principiante',
-        series: '3',
-        reps: '15 reps',
-        rest: '60s',
-        tempo: '3-1-2',
-        icon: 'fa-person-chalkboard',
-        videoCorrect: 'https://www.youtube-nocookie.com/embed/9oF_9oWj7f8?rel=0',
-        videoIncorrect: 'https://www.youtube-nocookie.com/embed/G6gY9U1o5cM?rel=0',
-        correct: 'Codo flexionado a 90° pegado al costado (puedes poner una toalla entre codo y torso), rota el antebrazo hacia afuera.',
-        incorrect: 'Separar el codo del cuerpo o usar pesos pesados que fuercen el deltoides en vez del infraespinoso.',
-        desc: 'Fortalece los rotadores externos y descomprime el espacio subacromial.'
-      }
-    ];
-
-    // Preloaded Patients List for Physio Portal
-    let PATIENTS_LIST = [
-      { id: 1, name: 'Carlos Gómez', diagnosis: 'Lumbalgia Mecánica L5-S1', eva: 6, plan: 'Elite Fisio VIP', status: 'En tratamiento activo' },
-      { id: 2, name: 'María López', diagnosis: 'Tendinopatía rotuliana izquierda', eva: 4, plan: 'Elite Fisio VIP', status: 'Fase Isométrica' },
-      { id: 3, name: 'Javier Ramos', diagnosis: 'Pinzamiento Subacromial hombro der.', eva: 3, plan: 'Pro Fitness', status: 'Readaptación' }
-    ];
-
-    // Detailed Rehab Database
-    const REHAB_PROTOCOLS = {
-      rodilla: {
-        name: 'Protocolo Rodilla: Fase Isométrica y Estabilidad',
-        exerciseId: 'r_rodilla',
-        contraindications: 'Evita flexión profunda de rodilla mayor a 90°, saltos de impacto o sentadillas con barra libre.',
-        exercises: [
-          { name: 'Extensión Isométrica de Cuádriceps (Toalla bajo rodilla)', series: '3 series de 30s', cues: 'Activa el vasto medial sin desplazamiento articular.' },
-          { name: 'Puente Glúteo Bipodal con Banda Elástica', series: '3 series de 12 reps', cues: 'Fomenta la estabilidad rotuliana y descarga la articulación.' },
-          { name: 'Paseo de Monstruo Lateral (Monster Walk)', series: '3 series de 10 pasos', cues: 'Activa glúteo medio para prevenir el valgo dinámico.' }
-        ]
-      },
-      lumbar: {
-        name: 'Protocolo Columna Lumbar: Descompresión y Core Neutro',
-        exerciseId: 'r_lumbar',
-        contraindications: 'Contraindicado: Crunches abdominales tradicionales, peso muerto pesado con flexión lumbar y giros bruscos.',
-        exercises: [
-          { name: 'Bird-Dog (Perro de Caza) con Columna Neutra', series: '3 series de 8 reps por lado', cues: 'Estabilidad de core anti-rotación sin presión sobre discos L4-L5.' },
-          { name: 'Cat-Cow Suave (Gato-Camello) sin Forzar Rango', series: '2 series de 10 ciclos lentos', cues: 'Moviliza la columna dorsal y alivia tensión paravertebral.' },
-          { name: 'Plancha Lateral de Rodillas con Apoyo en Antebrazo', series: '3 series de 20s por lado', cues: 'Fortalecimiento del cuadrado lumbar y oblicuos.' }
-        ]
-      },
-      hombro: {
-        name: 'Protocolo Hombro: Descompresión Subacromial y Manguito',
-        exerciseId: 'r_hombro',
-        contraindications: 'Contraindicado: Press trasnuca, elevaciones laterales sobre 90° y fondos en paralelas profundos.',
-        exercises: [
-          { name: 'Rotación Externa con Banda (Codo a 90° pegado al cuerpo)', series: '3 series de 15 reps', cues: 'Fortalece infraespinoso y redondo menor con mínima carga.' },
-          { name: 'Face Pulls Ligeros a la Altura de los Ojos', series: '3 series de 12 reps', cues: 'Fomenta la retracción escapular y abre el espacio subacromial.' },
-          { name: 'Péndulo de Codman para Descompresión Pasiva', series: '2 series de 1 minuto', cues: 'Permite la tracción articular gravitatoria sin activación muscular.' }
-        ]
-      },
-      cervical: {
-        name: 'Protocolo Cervical: Retracción y Alivio Postural',
-        exerciseId: 'r_lumbar',
-        contraindications: 'Contraindicado: Cargas axiales sobre la cabeza, flexión prolongada mirando pantallas y crunch cervical.',
-        exercises: [
-          { name: 'Chin Tucks (Doble Mentón) en Pared', series: '3 series de 10 reps con 5s pausa', cues: 'Activa los flexores cervicales profundos contra la postura adelantada.' },
-          { name: 'Estiramiento del Trapecio Superior con Respiración Lenta', series: '2 series de 30s por lado', cues: 'Libera la tensión cervical acumulada por estrés o trabajo.' }
-        ]
-      },
-      tobillo: {
-        name: 'Protocolo Tobillo & Tendón de Aquiles: Propiocepción',
-        exerciseId: 'r_rodilla',
-        contraindications: 'Contraindicado: Saltos pliométricos y apoyos en superficies inestables sin soporte inicial.',
-        exercises: [
-          { name: 'Apoyo Unipodal Descalzo en Suelo Firme', series: '3 series de 30s por pie', cues: 'Estimula los mecanorreceptores y la estabilidad del pie.' },
-          { name: 'Elevación de Talones Excéntrica (3 segundos de bajada)', series: '3 series de 12 reps', cues: 'Remodela el tendón de Aquiles con carga controlada.' }
-        ]
-      }
-    };
+    async function loadPhysioPatientsFromDB() {
+      try {
+        const res = await fetch('/api/physio/patients', { credentials: 'same-origin' });
+        if (!res.ok) return;
+        const data = await res.json();
+        if (data.success && Array.isArray(data.patients)) {
+          PATIENTS_LIST = data.patients.map(u => ({
+            id: u.id,
+            email: u.email,
+            name: u.name,
+            diagnosis: u.injury || 'Evaluación general',
+            eva: u.injury && u.injury !== 'Ninguna' ? 5 : 2,
+            plan: (u.plan || 'principiante').toUpperCase(),
+            status: 'Activo en plataforma'
+          }));
+          renderPhysioPatientsTable();
+          const sel = document.getElementById('prescribePatientSelect');
+          if (sel) {
+            sel.innerHTML = PATIENTS_LIST.length
+              ? PATIENTS_LIST.map(p => `<option value="${p.name}" data-email="${p.email}">${p.name} (${p.diagnosis} · Plan ${p.plan})</option>`).join('')
+              : '<option value="">Sin pacientes registrados aún</option>';
+          }
+          setTimeout(renderPhysioEvaChart, 120);
+        }
+      } catch (e) {}
+    }
 
     // ================= INITIALIZATION =================
     document.addEventListener('DOMContentLoaded', () => {
       checkStoredAuth();
-      STATE.currentExercise = EXERCISE_CATALOG[0];
-      updateVideoDisplay();
-      renderExerciseCatalog();
-      updateRehabProtocol();
-      renderPhysioPatientsTable();
       updateNutritionMacros();
       evaluateReadinessCheckin();
-      loadWorkoutHistory();
-      updateRoleAccessPanels();
       handleEmailConfirmationRedirect();
-      setTimeout(() => {
-        renderAnalyticsCharts();
-        renderPhysioEvaChart();
-      }, 250);
     });
 
     function handleEmailConfirmationRedirect() {
@@ -2204,7 +1829,10 @@
       updateChatbotAuthState();
       updateBiometricBarUI();
       if (typeof updateRoleAccessPanels === 'function') updateRoleAccessPanels();
-      if (STATE.currentUser && typeof loadWorkoutHistory === 'function') loadWorkoutHistory();
+      if (STATE.currentUser) {
+        await loadAppCatalogFromDB();
+        if (typeof loadWorkoutHistory === 'function') loadWorkoutHistory();
+      }
     }
 
     function updateNavAuthUI() {
@@ -2290,6 +1918,7 @@
 
     function updateVideoDisplay() {
       const ex = STATE.currentExercise || EXERCISE_CATALOG[0];
+      if (!ex) return;
       const frame = document.getElementById('exerciseVideoFrame');
       const modeBadge = document.getElementById('videoModeBadge');
       const tempoBadge = document.getElementById('videoTempoBadge');
@@ -2594,73 +2223,6 @@
         toast.classList.add('hidden');
         toast.classList.remove('flex');
       }, 5500);
-    }
-
-    // ElevenLabs Modal Controls
-    function openElevenLabsModal() {
-      const modal = document.getElementById('elevenLabsModal');
-      modal.classList.remove('hidden');
-      modal.classList.add('flex');
-      checkElevenLabsStatus();
-    }
-
-    function closeElevenLabsModal() {
-      const modal = document.getElementById('elevenLabsModal');
-      modal.classList.add('hidden');
-      modal.classList.remove('flex');
-    }
-
-    async function checkElevenLabsStatus() {
-      try {
-        const res = await fetch('/api/tts/voices');
-        const data = await res.json();
-        const badge = document.getElementById('elevenKeyBadge');
-        if (data.hasApiKey) {
-          badge.textContent = 'API Key Conectada (Generación Dinámica HD)';
-          badge.className = 'text-[10px] px-2 py-0.5 rounded font-bold bg-emerald-500/20 text-emerald-400 border border-emerald-500/30';
-        } else {
-          badge.textContent = 'Voces Reales ElevenLabs Activas (Marto & Marilyn)';
-          badge.className = 'text-[10px] px-2 py-0.5 rounded font-bold bg-cyan-500/20 text-brand-cyan border border-cyan-500/30';
-        }
-      } catch (e) {}
-    }
-
-    async function saveElevenLabsApiKey() {
-      const input = document.getElementById('inputElevenApiKey');
-      const alertBox = document.getElementById('elevenApiKeyAlert');
-      const key = input.value.trim();
-
-      if (!key) {
-        alertBox.textContent = 'Por favor ingresa una clave de ElevenLabs válida.';
-        alertBox.className = 'text-[11px] font-semibold text-red-400';
-        alertBox.classList.remove('hidden');
-        return;
-      }
-
-      try {
-        const res = await fetch('/api/tts/config', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ apiKey: key })
-        });
-        const data = await res.json();
-        if (data.success) {
-          alertBox.textContent = '¡Clave de ElevenLabs guardada exitosamente! Audio neuronal activado para Marto y Marilyn.';
-          alertBox.className = 'text-[11px] font-semibold text-emerald-400';
-          alertBox.classList.remove('hidden');
-          checkElevenLabsStatus();
-          input.value = '';
-          speakText('Configuración completada. Voz de ElevenLabs activada.');
-        } else {
-          alertBox.textContent = 'Error al guardar la clave.';
-          alertBox.className = 'text-[11px] font-semibold text-red-400';
-          alertBox.classList.remove('hidden');
-        }
-      } catch (err) {
-        alertBox.textContent = 'Error de conexión con el servidor.';
-        alertBox.className = 'text-[11px] font-semibold text-red-400';
-        alertBox.classList.remove('hidden');
-      }
     }
 
     function toggleVoiceOutput() {
@@ -3027,12 +2589,6 @@
                 <i class="fa-solid fa-user-plus"></i> Registrarse Gratis
               </button>
             </div>
-
-            <div class="pt-2 border-t border-slate-800">
-              <button onclick="quickDemoLogin()" class="text-xs text-brand-cyan hover:text-cyan-300 hover:underline font-semibold flex items-center justify-center gap-1.5 mx-auto">
-                <i class="fa-solid fa-bolt text-yellow-400"></i> O prueba al instante con una Cuenta Demo (Atleta Pro)
-              </button>
-            </div>
           </div>
         `;
       } else {
@@ -3049,38 +2605,6 @@
 
         renderChatbotWelcome();
       }
-    }
-
-    // Login Rápido de Demostración para pruebas instantáneas
-    function quickDemoLogin() {
-      const demoUser = {
-        name: 'Roberto Valdés',
-        email: 'roberto@test.com',
-        role: 'athlete',
-        plan: 'pro',
-        age: 28,
-        weight: 74,
-        injury: 'Ninguna'
-      };
-      STATE.currentUser = demoUser;
-      STATE.userPlan = 'pro';
-      STATE.userAge = demoUser.age;
-      STATE.userWeight = demoUser.weight;
-      STATE.userProfile = {
-        age: demoUser.age,
-        weight: demoUser.weight,
-        height: 176,
-        level: 'Principiante',
-        injury: demoUser.injury || 'Ninguna',
-        goal: 'Hipertrofia & Fuerza',
-        equipment: 'Corporal'
-      };
-      localStorage.setItem('fithome_user', JSON.stringify(demoUser));
-      updateNavAuthUI();
-      updateTierBadgesUI();
-      updateChatbotAuthState();
-      updateBiometricBarUI();
-      speakText('¡Sesión iniciada como Roberto Valdés! Bienvenido al Asistente FitHome IA.');
     }
 
     // Renderiza el mensaje de bienvenida y selector de áreas una vez logueado
@@ -4590,8 +4114,9 @@
     }
 
     function updateRehabProtocol() {
-      const joint = document.getElementById('injuryJointSelect').value;
-      const protocol = REHAB_PROTOCOLS[joint] || REHAB_PROTOCOLS.rodilla;
+      const joint = document.getElementById('injuryJointSelect')?.value || 'rodilla';
+      const protocol = REHAB_PROTOCOLS[joint] || REHAB_PROTOCOLS.rodilla || Object.values(REHAB_PROTOCOLS)[0];
+      if (!protocol) return;
 
       document.getElementById('rehabProtocolName').textContent = protocol.name;
       document.getElementById('contraindicationText').textContent = protocol.contraindications;
@@ -4649,6 +4174,7 @@
       try {
         const res = await fetch('/api/auth/upgrade', {
           method: 'POST',
+          credentials: 'same-origin',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({ email: STATE.currentUser.email, newPlan: selectedPlan })
         });
@@ -4656,22 +4182,17 @@
         if (data.success) {
           STATE.currentUser = data.user;
           STATE.userPlan = data.user.plan;
-          localStorage.setItem('fithome_user', JSON.stringify(data.user));
           updateNavAuthUI();
           updateTierBadgesUI();
           if (skipCheckout) return true;
           alert(`¡Membresía actualizada a ${selectedPlan.toUpperCase()} exitosamente!`);
         } else {
           alert('Error al actualizar el plan: ' + data.error);
+          return false;
         }
       } catch (err) {
-        STATE.userPlan = selectedPlan;
-        STATE.currentUser.plan = selectedPlan;
-        localStorage.setItem('fithome_user', JSON.stringify(STATE.currentUser));
-        updateNavAuthUI();
-        updateTierBadgesUI();
-        if (skipCheckout) return true;
-        alert(`¡Membresía actualizada a ${selectedPlan.toUpperCase()} (Modo Local)!`);
+        alert('Error de conexión con el servidor al actualizar tu membresía.');
+        return false;
       }
       return true;
     }
@@ -4750,25 +4271,53 @@
       }
     }
 
-    function handlePrescribeSubmit(event) {
+    async function handlePrescribeSubmit(event) {
       event.preventDefault();
-      const patient = document.getElementById('prescribePatientSelect').value;
+      const sel = document.getElementById('prescribePatientSelect');
+      const patient = sel?.value || '';
+      const selectedOpt = sel?.options?.[sel.selectedIndex];
+      const patientEmail = selectedOpt?.dataset?.email || '';
       const notes = document.getElementById('prescribeNotes').value;
+      if (!patient || !patientEmail) {
+        alert('Selecciona un paciente registrado.');
+        return;
+      }
+
+      let diagnosis = notes || 'Seguimiento clínico FitHome IA';
+      let exercises = [];
 
       if (currentPrescribeType === 'fisio') {
         const exercise = document.getElementById('prescribeExercise').value || 'Descompresión Lumbar & Puente Glúteo';
-        const series = document.getElementById('prescribeSeries').value;
-        const reps = document.getElementById('prescribeReps').value;
-        const rest = document.getElementById('prescribeRest').value;
-        alert(`✅ Prescripción de Fisioterapia emitida para ${patient}:\n• Ejercicio: ${exercise}\n• Dosis: ${series} series x ${reps} (Descanso ${rest})\n• Criterio: ${notes || 'Supervisión activa'}\nNotificación enviada a la app del paciente.`);
+        const series = Number(document.getElementById('prescribeSeries').value) || 3;
+        const reps = document.getElementById('prescribeReps').value || '30s';
+        const rest = document.getElementById('prescribeRest').value || '60s';
+        exercises = [{ name: exercise, series, reps, rest }];
       } else {
         const diet = document.getElementById('prescribeDiet').value || 'Dieta Antiinflamatoria Articular';
         const cals = document.getElementById('prescribeCalories').value;
         const prot = document.getElementById('prescribeProtein').value;
         const water = document.getElementById('prescribeWater').value;
-        alert(`🥗 Pauta Nutricional emitida para ${patient}:\n• Plan: ${diet}\n• Objetivos: ${cals} | Proteína: ${prot} | Hidratación: ${water}\n• Indicaciones: ${notes || 'Nutrición antiinflamatoria articular'}\nFicha clínica actualizada.`);
+        diagnosis = `Nutrición: ${diet} (${cals} | ${prot} | ${water})`;
+        exercises = [{ name: diet, calories: cals, protein: prot, water }];
       }
-      closePhysioModal();
+
+      try {
+        const res = await fetch('/api/physio/prescribe', {
+          method: 'POST',
+          credentials: 'same-origin',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ patientEmail, patientName: patient, diagnosis, exercises })
+        });
+        const data = await res.json();
+        if (data.success) {
+          alert(`✅ Prescripción guardada en base de datos para ${patient}.`);
+          closePhysioModal();
+        } else {
+          alert('⚠️ ' + (data.error || 'No se pudo registrar la prescripción.'));
+        }
+      } catch (e) {
+        alert('Error de conexión al guardar la prescripción.');
+      }
     }
 
     // ================= AUTH MODAL (LOGIN & REGISTER) =================
@@ -4927,13 +4476,6 @@
       }, 450);
     }
 
-    function fillDemoCredentials(email, password) {
-      const em = document.getElementById('loginEmail');
-      const pw = document.getElementById('loginPassword');
-      if (em) em.value = email;
-      if (pw) pw.value = password;
-    }
-
     async function handleLoginSubmit(event) {
       event.preventDefault();
       const email = document.getElementById('loginEmail').value.trim();
@@ -4962,13 +4504,13 @@
             goal: STATE.currentGoal || 'Hipertrofia & Fuerza',
             equipment: 'Corporal'
           };
-          localStorage.setItem('fithome_user', JSON.stringify(data.user));
           updateAppGateUI();
           updateNavAuthUI();
           updateTierBadgesUI();
           updateChatbotAuthState();
           updateBiometricBarUI();
           updateRoleAccessPanels();
+          await loadAppCatalogFromDB();
           loadWorkoutHistory();
           closeAuthModal();
           if (data.user.role === 'admin') {
@@ -4997,19 +4539,9 @@
           alertBox.classList.remove('hidden');
         }
       } catch (err) {
-        const demoUser = { name: email.split('@')[0], email, role: 'athlete', plan: 'principiante', age: 19, weight: 70, height: 175, level: 'Principiante', injury: 'Ninguna' };
-        STATE.currentUser = demoUser;
-        STATE.userPlan = 'principiante';
-        STATE.userAge = demoUser.age;
-        STATE.userWeight = demoUser.weight;
-        STATE.userProfile = { age: 19, weight: 70, height: 175, level: 'Principiante', injury: 'Ninguna', goal: 'Hipertrofia & Fuerza', equipment: 'Corporal' };
-        localStorage.setItem('fithome_user', JSON.stringify(demoUser));
-        updateNavAuthUI();
-        updateTierBadgesUI();
-        updateChatbotAuthState();
-        updateBiometricBarUI();
-        updateRoleAccessPanels();
-        closeAuthModal();
+        alertBox.textContent = 'No se pudo conectar con el servidor. Intenta de nuevo.';
+        alertBox.className = 'mt-4 p-3 rounded-xl text-xs font-semibold text-center bg-red-950/60 border border-red-800 text-red-300';
+        alertBox.classList.remove('hidden');
       }
     }
 
@@ -5047,7 +4579,7 @@
         ];
       }
 
-      const applyRegisteredUser = (userObj) => {
+      const applyRegisteredUser = async (userObj) => {
         userObj.age = userObj.age || age;
         userObj.weight = userObj.weight || weight;
         userObj.height = userObj.height || height;
@@ -5068,13 +4600,13 @@
           goal: 'Hipertrofia & Fuerza',
           equipment: 'Corporal'
         };
-        localStorage.setItem('fithome_user', JSON.stringify(userObj));
         updateAppGateUI();
         updateNavAuthUI();
         updateTierBadgesUI();
         updateChatbotAuthState();
         updateBiometricBarUI();
         updateRoleAccessPanels();
+        await loadAppCatalogFromDB();
         closeAuthModal();
         if (role === 'athlete') {
           const asistenteEl = document.getElementById('asistente');
@@ -5092,14 +4624,14 @@
         });
         const data = await res.json();
         if (data.success) {
-          if (data.requiresEmailConfirmation) {
-            const extraPhysio = (data.requiresApproval || role === 'physio')
+          if (data.emailConfirmationSent || data.requiresEmailConfirmation) {
+            const extraPhysio = (data.pendingApproval || data.requiresApproval || role === 'physio')
               ? '<div class="mt-1 text-amber-200">Además, un Administrador revisará tus 3 documentos antes de habilitar el Portal Clínico.</div>'
               : '';
             alertBox.innerHTML = `
               <div class="space-y-2">
                 <div>📧 <strong>¡Correo de confirmación enviado a ${email}!</strong></div>
-                <div class="text-[11px] text-slate-200">Revisa tu bandeja de entrada (o Spam) y haz clic en el enlace de Supabase para activar tu cuenta.</div>
+                <div class="text-[11px] text-slate-200">Revisa tu bandeja de entrada (o Spam) y haz clic en el enlace de confirmación para activar tu cuenta.</div>
                 ${extraPhysio}
                 <div class="flex flex-wrap justify-center gap-2 pt-1">
                   <button type="button" onclick="resendConfirmationEmail('${email.replace(/'/g, '')}')" class="px-3 py-1.5 rounded-lg bg-slate-900 hover:bg-slate-800 text-cyan-300 border border-cyan-500/40 font-bold text-[11px] transition">
@@ -5113,31 +4645,24 @@
             `;
             alertBox.className = 'mt-4 p-3.5 rounded-xl text-xs font-semibold text-center bg-emerald-950/70 border border-emerald-500/60 text-emerald-200';
             alertBox.classList.remove('hidden');
-            if (typeof loadAdminOverview === 'function') loadAdminOverview();
             return;
           }
-          if (data.requiresApproval || role === 'physio') {
+          if (data.pendingApproval || data.requiresApproval || role === 'physio') {
             alertBox.innerHTML = '⏳ <strong>Documentos recibidos correctamente.</strong> Tu cuenta de Fisioterapeuta quedó en estado <u>Pendiente de Revisión</u>. Un Administrador debe verificar todos tus papeles antes de que puedas ingresar.';
             alertBox.className = 'mt-4 p-3 rounded-xl text-xs font-semibold text-center bg-amber-950/70 border border-amber-500/60 text-amber-200';
             alertBox.classList.remove('hidden');
-            if (typeof loadAdminOverview === 'function') loadAdminOverview();
             return;
           }
-          applyRegisteredUser(data.user);
+          await applyRegisteredUser(data.user);
         } else {
           alertBox.textContent = data.error || 'Error al registrar la cuenta.';
           alertBox.className = 'mt-4 p-3 rounded-xl text-xs font-semibold text-center bg-red-950/60 border border-red-800 text-red-300';
           alertBox.classList.remove('hidden');
         }
       } catch (err) {
-        if (role === 'physio') {
-          alertBox.textContent = 'No se pudo conectar al servidor para validar tu postulación de fisioterapeuta.';
-          alertBox.className = 'mt-4 p-3 rounded-xl text-xs font-semibold text-center bg-red-950/60 border border-red-800 text-red-300';
-          alertBox.classList.remove('hidden');
-          return;
-        }
-        const newUser = { name, email, role, plan, age, weight, height, level: 'Principiante', injury: 'Ninguna', licenseNumber, specialty };
-        applyRegisteredUser(newUser);
+        alertBox.textContent = 'No se pudo conectar al servidor para completar el registro. Intenta de nuevo.';
+        alertBox.className = 'mt-4 p-3 rounded-xl text-xs font-semibold text-center bg-red-950/60 border border-red-800 text-red-300';
+        alertBox.classList.remove('hidden');
       }
     }
 
@@ -5147,6 +4672,9 @@
       } catch (e) {}
       STATE.currentUser = null;
       STATE.userPlan = 'principiante';
+      EXERCISE_CATALOG = [];
+      PATIENTS_LIST = [];
+      REHAB_PROTOCOLS = {};
       localStorage.removeItem('fithome_user');
       updateAppGateUI();
       updateNavAuthUI();
@@ -5578,10 +5106,10 @@
     // ================= 5. PAGO CON QR DE NEQUI PARA NEGOCIOS (COLOMBIA) =================
     let PENDING_CHECKOUT_PLAN = 'pro';
     let CACHED_NEQUI_CONFIG = {
-      businessName: 'FitHome IA · Nequi Negocios',
-      phoneNumber: '300 000 0000',
+      businessName: '',
+      phoneNumber: '',
       qrImage: '',
-      instructions: 'Escanea el código QR desde tu app Nequi, paga el valor exacto y registra el comprobante.'
+      instructions: ''
     };
 
     async function openCheckoutModal(plan) {
@@ -5635,7 +5163,8 @@
     }
 
     function copyNequiNumber() {
-      const num = CACHED_NEQUI_CONFIG.phoneNumber || '300 000 0000';
+      const num = CACHED_NEQUI_CONFIG.phoneNumber || '';
+      if (!num) return;
       navigator.clipboard?.writeText(num).then(() => {
         alert(`✅ Número Nequi copiado: ${num}`);
       }).catch(() => {
@@ -5930,15 +5459,21 @@
       const ctx = document.getElementById('chartPhysioEva');
       if (!ctx) return;
       if (CHARTS.physioEva) CHARTS.physioEva.destroy();
+      const palette = ['#00D4FF', '#00E676', '#7C4DFF', '#FF8A65'];
+      const datasets = (PATIENTS_LIST || []).slice(0, 4).map((p, idx) => {
+        const base = Number(p.eva) || 2;
+        return {
+          label: `${p.name} (${p.diagnosis || 'General'})`,
+          data: [Math.min(10, base + 2), Math.min(10, base + 1), base, Math.max(0, base - 1)],
+          borderColor: palette[idx % palette.length],
+          tension: 0.35
+        };
+      });
       CHARTS.physioEva = new Chart(ctx, {
         type: 'line',
         data: {
           labels: ['Sem 1', 'Sem 2', 'Sem 3', 'Sem 4'],
-          datasets: [
-            { label: 'Carlos Gómez (Lumbar)', data: [8, 6, 5, 4], borderColor: '#00D4FF', tension: 0.35 },
-            { label: 'María López (Rodilla)', data: [7, 5, 3, 2], borderColor: '#00E676', tension: 0.35 },
-            { label: 'Javier Ramos (Hombro)', data: [6, 5, 4, 3], borderColor: '#7C4DFF', tension: 0.35 }
-          ]
+          datasets
         },
         options: {
           responsive: true,
@@ -5978,7 +5513,7 @@
         if (physioInfo && isApprovedPhysio) {
           physioInfo.textContent = `${user.name} · Licencia ${user.licenseNumber || 'Verificada'} · Aprobado por Administración.`;
         }
-        setTimeout(renderPhysioEvaChart, 150);
+        loadPhysioPatientsFromDB();
       } else {
         if (physioLocked) physioLocked.classList.remove('hidden');
         if (physioContent) physioContent.classList.add('hidden');
@@ -6000,31 +5535,6 @@
       } else {
         if (adminLocked) adminLocked.classList.remove('hidden');
         if (adminContent) adminContent.classList.add('hidden');
-      }
-    }
-
-    async function quickAdminDemoLogin() {
-      try {
-        const res = await fetch('/api/auth/login', {
-          method: 'POST',
-          credentials: 'same-origin',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ email: 'admin@fithome.ia', password: 'admin123' })
-        });
-        const data = await res.json();
-        if (data.success) {
-          STATE.currentUser = data.user;
-          STATE.userPlan = 'elite';
-          localStorage.setItem('fithome_user', JSON.stringify(data.user));
-          updateAppGateUI();
-          updateNavAuthUI();
-          updateTierBadgesUI();
-          updateChatbotAuthState();
-          updateRoleAccessPanels();
-          document.getElementById('panel-admin')?.scrollIntoView({ behavior: 'smooth' });
-        }
-      } catch (e) {
-        alert('Error conectando con el servidor local para autenticar administrador.');
       }
     }
 
@@ -6246,37 +5756,26 @@
 
     async function loadIntegrationsConfig() {
       try {
-        const res = await fetch('/api/config/integrations');
+        const res = await fetch('/api/config/nequi', { credentials: 'same-origin' });
         const data = await res.json();
         if (!data.success) return;
 
-        const urlEl = document.getElementById('cfgSupabaseUrl');
         const bizEl = document.getElementById('cfgNequiBusiness');
         const phEl = document.getElementById('cfgNequiPhone');
-        const sqlPre = document.getElementById('supabaseSqlPreview');
-        const bSb = document.getElementById('badgeSupabaseStatus');
+        const instEl = document.getElementById('cfgNequiInstructions');
         const bNq = document.getElementById('badgeNequiStatus');
         const box = document.getElementById('adminNequiQrPreviewBox');
         const img = document.getElementById('adminNequiQrPreviewImg');
 
-        if (urlEl && data.supabase.url) urlEl.value = data.supabase.url;
         if (bizEl && data.nequi?.businessName) bizEl.value = data.nequi.businessName;
         if (phEl && data.nequi?.phoneNumber) phEl.value = data.nequi.phoneNumber;
-        if (sqlPre && data.sqlSchema) sqlPre.textContent = data.sqlSchema;
+        if (instEl && data.nequi?.instructions) instEl.value = data.nequi.instructions;
         if (data.nequi?.qrImage && img && box) {
           img.src = data.nequi.qrImage;
           box.classList.remove('hidden');
         }
-
-        if (bSb) {
-          bSb.textContent = data.supabase.enabled ? 'Supabase: Conectado' : 'Supabase: Local JSON';
-          bSb.className = data.supabase.enabled
-            ? 'px-2 py-0.5 rounded bg-emerald-500/20 border border-emerald-500/40 text-emerald-300'
-            : 'px-2 py-0.5 rounded bg-slate-900 border border-slate-700 text-slate-300';
-        }
         if (bNq) {
           bNq.textContent = data.nequi?.hasCustomQr ? 'Nequi QR: Personalizado' : 'Nequi QR: Activo';
-          bNq.className = 'px-2 py-0.5 rounded bg-purple-500/20 border border-purple-500/40 text-purple-300';
         }
       } catch (e) {}
     }
@@ -6285,155 +5784,33 @@
       event.preventDefault();
       const alertEl = document.getElementById('integrationsAlert');
       const payload = {
-        supabaseUrl: document.getElementById('cfgSupabaseUrl')?.value || '',
-        supabaseKey: document.getElementById('cfgSupabaseKey')?.value || '',
-        nequiBusinessName: document.getElementById('cfgNequiBusiness')?.value || 'FitHome IA · Nequi Negocios',
-        nequiPhone: document.getElementById('cfgNequiPhone')?.value || '300 000 0000'
+        nequiBusinessName: document.getElementById('cfgNequiBusiness')?.value || '',
+        nequiPhone: document.getElementById('cfgNequiPhone')?.value || '',
+        nequiInstructions: document.getElementById('cfgNequiInstructions')?.value || ''
       };
       if (STAGED_NEQUI_QR_DATAURL) {
         payload.nequiQrImage = STAGED_NEQUI_QR_DATAURL;
       }
-      const res = await fetch('/api/config/integrations', {
+      const res = await fetch('/api/config/nequi', {
         method: 'POST',
+        credentials: 'same-origin',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(payload)
       });
       const data = await res.json();
       if (alertEl) {
         alertEl.classList.remove('hidden');
-        alertEl.className = 'text-xs p-2.5 rounded-xl font-semibold bg-emerald-950/70 border border-emerald-500/40 text-emerald-300';
-        alertEl.textContent = `✅ ${data.message} (Supabase: ${data.supabase?.connected ? 'Conexión verificada' : 'Activo'} · Nequi Negocios: ${data.nequi?.hasCustomQr ? 'QR Oficial Cargado' : 'Listo'})`;
+        alertEl.className = data.success
+          ? 'text-xs p-2.5 rounded-xl font-semibold bg-emerald-950/70 border border-emerald-500/40 text-emerald-300'
+          : 'text-xs p-2.5 rounded-xl font-semibold bg-red-950/70 border border-red-500/40 text-red-300';
+        alertEl.textContent = data.success
+          ? `✅ ${data.message}`
+          : `⚠️ ${data.error || 'No se pudo guardar.'}`;
       }
       STAGED_NEQUI_QR_DATAURL = null;
       loadIntegrationsConfig();
     }
-
-    function copySupabaseSchema() {
-      const txt = document.getElementById('supabaseSqlPreview')?.textContent || '';
-      if (!txt) return;
-      navigator.clipboard?.writeText(txt).then(() => {
-        alert('✅ Esquema SQL de Supabase copiado al portapapeles. Pégalo en Supabase → SQL Editor.');
-      }).catch(() => {
-        alert('Selecciona y copia el SQL del recuadro para pegarlo en Supabase.');
-      });
-    }
   </script>
-
-  <!-- ELEVENLABS VOICES CONFIGURATION MODAL -->
-  <div id="elevenLabsModal" class="fixed inset-0 z-50 bg-slate-950/85 backdrop-blur-md hidden items-center justify-center p-4">
-    <div class="bg-brand-card border border-purple-500/50 rounded-3xl max-w-lg w-full p-6 sm:p-8 shadow-2xl relative space-y-6">
-      
-      <button onclick="closeElevenLabsModal()" class="absolute top-5 right-5 text-slate-400 hover:text-white text-lg">
-        <i class="fa-solid fa-xmark"></i>
-      </button>
-
-      <div>
-        <span class="text-[10px] font-extrabold uppercase px-2.5 py-1 rounded-full bg-purple-500/20 text-purple-300 border border-purple-500/30">
-          <i class="fa-solid fa-microphone-lines mr-1 text-brand-cyan"></i> SÍNTESIS VOCAL NEURONAL
-        </span>
-        <h3 class="text-xl font-black text-white font-display mt-2 flex items-center gap-2">
-          Voces Oficiales ElevenLabs
-        </h3>
-        <p class="text-xs text-slate-400 mt-1">
-          Configuradas y calibradas para los entrenadores de FitHome IA.
-        </p>
-      </div>
-
-      <!-- Voices Cards with Direct Audio Players -->
-      <div class="space-y-4">
-        <!-- Alex / Marto -->
-        <div class="p-4 rounded-2xl bg-slate-950 border border-cyan-500/40 space-y-3">
-          <div class="flex items-center justify-between">
-            <div class="flex items-center gap-2.5">
-              <img src="assets/coach_alex.jpg" class="w-10 h-10 rounded-full object-cover border-2 border-brand-cyan">
-              <div>
-                <h4 class="text-xs font-bold text-white flex items-center gap-1.5">
-                  Coach Alex <span class="text-brand-cyan">· Voz Real "Marto" (Hombre)</span>
-                </h4>
-                <span class="text-[10px] font-mono text-slate-400">ID: ojGau167OE7nUATM1xDa</span>
-              </div>
-            </div>
-            <button onclick="playElevenLabsVoice('alex')" class="px-3.5 py-1.5 rounded-xl bg-cyan-500/20 hover:bg-brand-cyan text-brand-cyan hover:text-slate-950 border border-cyan-500/50 text-xs font-bold transition flex items-center gap-1.5 shadow-glow-cyan">
-              <i class="fa-solid fa-play text-[10px]"></i> Reproducir Voz Marto
-            </button>
-          </div>
-          
-          <!-- Embedded Player -->
-          <div class="bg-slate-900/90 rounded-xl p-2.5 border border-slate-800">
-            <div class="flex items-center justify-between text-[10px] text-slate-400 mb-1.5">
-              <span class="font-bold text-brand-cyan"><i class="fa-solid fa-circle-check"></i> Audio Oficial Extraído de ElevenLabs</span>
-              <span>213 KB · MP3 Nativo</span>
-            </div>
-            <audio id="playerMarto" src="assets/audio/alex_marto.mp3" controls class="w-full h-8 rounded-lg accent-cyan-400"></audio>
-          </div>
-
-          <div class="flex items-center justify-between text-[11px] text-slate-400">
-            <span>Español Mexicano · Tono Deportivo, Firme & Cálido</span>
-            <a href="https://elevenlabs.io/voices/ojGau167OE7nUATM1xDa" target="_blank" class="text-brand-cyan hover:underline font-semibold flex items-center gap-1">
-              Ver en ElevenLabs <i class="fa-solid fa-arrow-up-right-from-square text-[9px]"></i>
-            </a>
-          </div>
-        </div>
-
-        <!-- Elena / Marilyn -->
-        <div class="p-4 rounded-2xl bg-slate-950 border border-emerald-500/40 space-y-3">
-          <div class="flex items-center justify-between">
-            <div class="flex items-center gap-2.5">
-              <img src="assets/coach_elena.jpg" class="w-10 h-10 rounded-full object-cover border-2 border-brand-emerald">
-              <div>
-                <h4 class="text-xs font-bold text-white flex items-center gap-1.5">
-                  Coach Elena <span class="text-brand-emerald">· Voz Real "Marilyn" (Mujer)</span>
-                </h4>
-                <span class="text-[10px] font-mono text-slate-400">ID: lfqEVcJajtKrb24tqe31</span>
-              </div>
-            </div>
-            <button onclick="playElevenLabsVoice('elena')" class="px-3.5 py-1.5 rounded-xl bg-emerald-500/20 hover:bg-brand-emerald text-emerald-400 hover:text-slate-950 border border-emerald-500/50 text-xs font-bold transition flex items-center gap-1.5 shadow-glow-emerald">
-              <i class="fa-solid fa-play text-[10px]"></i> Reproducir Voz Marilyn
-            </button>
-          </div>
-
-          <!-- Embedded Player -->
-          <div class="bg-slate-900/90 rounded-xl p-2.5 border border-slate-800">
-            <div class="flex items-center justify-between text-[10px] text-slate-400 mb-1.5">
-              <span class="font-bold text-brand-emerald"><i class="fa-solid fa-circle-check"></i> Audio Oficial Extraído de ElevenLabs</span>
-              <span>127 KB · MP3 Nativo</span>
-            </div>
-            <audio id="playerMarilyn" src="assets/audio/elena_marilyn.mp3" controls class="w-full h-8 rounded-lg accent-emerald-400"></audio>
-          </div>
-
-          <div class="flex items-center justify-between text-[11px] text-slate-400">
-            <span>Español Mexicano · Tono Empático, Tranquilo & Clínico</span>
-            <a href="https://elevenlabs.io/voices/lfqEVcJajtKrb24tqe31" target="_blank" class="text-brand-emerald hover:underline font-semibold flex items-center gap-1">
-              Ver en ElevenLabs <i class="fa-solid fa-arrow-up-right-from-square text-[9px]"></i>
-            </a>
-          </div>
-        </div>
-      </div>
-
-      <!-- API Key Optional Setup -->
-      <div class="p-4 rounded-2xl bg-slate-900 border border-slate-800 space-y-3">
-        <div class="flex items-center justify-between">
-          <label class="text-xs font-bold text-slate-200 flex items-center gap-1.5">
-            <i class="fa-solid fa-key text-brand-purple"></i> Generador Neuronal en Tiempo Real (API Key)
-          </label>
-          <span id="elevenKeyBadge" class="text-[10px] px-2 py-0.5 rounded font-bold bg-slate-800 text-slate-400">
-            Voces Reales Activas
-          </span>
-        </div>
-        <p class="text-[11px] text-slate-400">
-          Las voces oficiales de <strong>Marto</strong> y <strong>Marilyn</strong> ya están activas y suenan con su calidad humana auténtica. Si deseas que generen oraciones personalizadas en tiempo real desde la API de ElevenLabs, ingresa tu API Key a continuación:
-        </p>
-        <div class="flex gap-2">
-          <input type="password" id="inputElevenApiKey" placeholder="sk_... (tu clave de ElevenLabs)" class="flex-grow bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-xs text-white placeholder-slate-600 focus:outline-none focus:border-purple-500">
-          <button onclick="saveElevenLabsApiKey()" class="px-4 py-2 bg-gradient-to-r from-purple-500 to-indigo-600 text-white font-bold text-xs rounded-xl shadow-glow-purple hover:opacity-95 transition">
-            Guardar
-          </button>
-        </div>
-        <div id="elevenApiKeyAlert" class="text-[11px] hidden font-semibold"></div>
-      </div>
-
-    </div>
-  </div>
 
   <!-- FLOATING VOICE NOTIFICATION TOAST -->
   <div id="voiceSpeakingToast" class="fixed bottom-6 right-6 z-50 bg-slate-900/95 border border-cyan-500/50 rounded-2xl p-3 shadow-2xl backdrop-blur-md hidden items-center gap-3 max-w-sm transition-all duration-300">
