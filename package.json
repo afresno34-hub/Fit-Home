@@ -1,0 +1,21 @@
+{
+  "name": "fithome-ia",
+  "version": "2.1.0",
+  "description": "FitHome IA — Plataforma Biomecánica, Videos de Técnica Dual, Rehabilitación Clínica, Supabase y Pagos QR Nequi para Negocios",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "keywords": [
+    "fithome",
+    "fitness",
+    "biomechanics",
+    "physiotherapy",
+    "supabase",
+    "nequi"
+  ],
+  "license": "MIT"
+}

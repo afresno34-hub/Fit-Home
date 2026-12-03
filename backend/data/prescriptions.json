@@ -1,0 +1,69 @@
+[
+  {
+    "id": "rx_1795189362431",
+    "patientEmail": "carlos@demo.com",
+    "patientName": "Carlos Gómez",
+    "physioName": "Dra. Elena Ruiz",
+    "diagnosis": "Lumbalgia Mecánica L5-S1",
+    "exercises": [
+      {
+        "name": "Descompresión Lumbar en Pelota",
+        "series": 3,
+        "reps": "30s",
+        "rest": "60s"
+      }
+    ],
+    "date": "2026-11-20",
+    "status": "Activa"
+  },
+  {
+    "id": "rx_001",
+    "patientEmail": "pro@fithome.com",
+    "patientName": "Mariana Duarte",
+    "physioName": "Lic. Carlos Méndez",
+    "diagnosis": "Pinzamiento subacromial leve en hombro derecho",
+    "exercises": [
+      {
+        "name": "Flexiones inclinadas con manos elevadas a 45°",
+        "sets": 3,
+        "reps": 15,
+        "tempo": "4-2-2",
+        "contraindication": "No superar los 90° de abducción"
+      },
+      {
+        "name": "Elevaciones laterales en plano escapular a 30°",
+        "sets": 3,
+        "reps": 15,
+        "tempo": "3-2-2",
+        "contraindication": "Prohibido rotación interna con carga"
+      }
+    ],
+    "date": "2026-11-18",
+    "status": "Activa"
+  },
+  {
+    "id": "rx_002",
+    "patientEmail": "vip@fithome.com",
+    "patientName": "Santiago Castro",
+    "physioName": "Dra. Diana Restrepo",
+    "diagnosis": "Lumbalgia mecánica con sobrecarga en discos L4-L5",
+    "exercises": [
+      {
+        "name": "Plancha isométrica sobre rodillas con retroversión pélvica",
+        "sets": 3,
+        "reps": "15s isométrica",
+        "tempo": "Estático",
+        "contraindication": "Cero hiperextensión lumbar o postura banana"
+      },
+      {
+        "name": "Puente de glúteos bipodal con activación de transverso",
+        "sets": 3,
+        "reps": 15,
+        "tempo": "3-2-2",
+        "contraindication": "Detener extensión en línea recta neutra"
+      }
+    ],
+    "date": "2026-11-19",
+    "status": "Activa"
+  }
+]

@@ -1,0 +1,9 @@
+node_modules/
+.env
+.env.local
+assets/audio_cache/
+*.log
+.DS_Store
+Thumbs.db
+marto_page.html
+marilyn_page.html

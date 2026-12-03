@@ -1,0 +1,66 @@
+[
+  {
+    "id": "usr_001",
+    "name": "Andrés Silva",
+    "email": "usuario@fithome.com",
+    "password": "123456",
+    "role": "athlete",
+    "plan": "free",
+    "injury": "Ninguna",
+    "createdAt": "2026-11-20T10:00:00.000Z"
+  },
+  {
+    "id": "usr_002",
+    "name": "Mariana Duarte",
+    "email": "pro@fithome.com",
+    "password": "123456",
+    "role": "athlete",
+    "plan": "pro",
+    "injury": "Molestia en hombro derecho (manguito rotador)",
+    "createdAt": "2026-11-15T09:30:00.000Z"
+  },
+  {
+    "id": "usr_003",
+    "name": "Santiago Castro",
+    "email": "vip@fithome.com",
+    "password": "123456",
+    "role": "athlete",
+    "plan": "elite",
+    "injury": "Dolor lumbar L5-S1 (lumbalgia recurrente)",
+    "createdAt": "2026-11-10T14:20:00.000Z"
+  },
+  {
+    "id": "usr_1795189248072",
+    "name": "Roberto Valdés",
+    "email": "roberto@test.com",
+    "password": "password123",
+    "role": "athlete",
+    "plan": "elite",
+    "injury": "Ninguna reportada",
+    "createdAt": "2026-11-20T15:40:48.074Z"
+  },
+  {
+    "id": "usr_1795191573017",
+    "name": "Juan galvis",
+    "email": "juan@gmail.com",
+    "password": "Juan1234",
+    "role": "athlete",
+    "plan": "free",
+    "injury": "Ninguna reportada",
+    "createdAt": "2026-11-20T16:19:33.017Z"
+  },
+  {
+    "id": "usr_1796091229331",
+    "name": "Adrian Camilo Fresno Bautista",
+    "email": "afresno34@gmail.com",
+    "password": "Acfb2008",
+    "role": "athlete",
+    "plan": "principiante",
+    "age": 18,
+    "weight": 65,
+    "height": 165,
+    "level": "Principiante",
+    "injury": "Ninguna",
+    "createdAt": "2026-12-01T02:13:49.331Z"
+  }
+]
