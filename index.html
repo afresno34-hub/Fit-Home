@@ -650,13 +650,26 @@
         </div>
 
         <!-- Muscle Group Quick Selector -->
-        <div class="flex items-center gap-2 overflow-x-auto pb-4 custom-scrollbar mb-8 text-xs font-semibold">
+        <div class="flex items-center gap-2 overflow-x-auto pb-4 custom-scrollbar mb-4 text-xs font-semibold">
           <button onclick="filterCatalogByMuscle('all')" class="muscle-pill active px-4 py-2 rounded-xl bg-brand-cyan text-slate-950 shrink-0 font-bold">Todos los Músculos</button>
           <button onclick="filterCatalogByMuscle('Piernas')" class="muscle-pill px-4 py-2 rounded-xl bg-slate-900 border border-slate-800 text-slate-300 hover:text-white shrink-0">Piernas & Glúteos</button>
           <button onclick="filterCatalogByMuscle('Pecho')" class="muscle-pill px-4 py-2 rounded-xl bg-slate-900 border border-slate-800 text-slate-300 hover:text-white shrink-0">Pecho</button>
           <button onclick="filterCatalogByMuscle('Espalda')" class="muscle-pill px-4 py-2 rounded-xl bg-slate-900 border border-slate-800 text-slate-300 hover:text-white shrink-0">Espalda</button>
           <button onclick="filterCatalogByMuscle('Hombros')" class="muscle-pill px-4 py-2 rounded-xl bg-slate-900 border border-slate-800 text-slate-300 hover:text-white shrink-0">Hombros</button>
+          <button onclick="filterCatalogByMuscle('Brazos')" class="muscle-pill px-4 py-2 rounded-xl bg-slate-900 border border-slate-800 text-slate-300 hover:text-white shrink-0">Brazos</button>
           <button onclick="filterCatalogByMuscle('Core')" class="muscle-pill px-4 py-2 rounded-xl bg-slate-900 border border-slate-800 text-slate-300 hover:text-white shrink-0">Core & Abdomen</button>
+          <button onclick="filterCatalogByMuscle('Full Body')" class="muscle-pill px-4 py-2 rounded-xl bg-slate-900 border border-slate-800 text-slate-300 hover:text-white shrink-0">Full Body</button>
+        </div>
+
+        <!-- Contextual Area Routine CTA (cuando el usuario filtra por un área de trabajo) -->
+        <div id="catalogAreaRoutineBanner" class="hidden mb-6 p-4 rounded-2xl bg-gradient-to-r from-cyan-950/70 via-slate-900 to-emerald-950/60 border border-cyan-500/40 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
+          <div>
+            <span class="text-[10px] font-extrabold uppercase tracking-wider text-brand-cyan block">Modo: Por Área de Trabajo</span>
+            <p id="catalogAreaRoutineText" class="text-xs sm:text-sm text-white font-bold">Entrena toda esta área o elige abajo un solo ejercicio individual.</p>
+          </div>
+          <button type="button" id="catalogAreaRoutineBtn" onclick="startSelectedAreaRoutineFromCatalog()" class="px-4 py-2.5 rounded-xl bg-gradient-to-r from-brand-cyan to-brand-emerald text-slate-950 font-black text-xs uppercase tracking-wider shadow-glow-cyan hover:opacity-95 transition shrink-0">
+            <i class="fa-solid fa-layer-group mr-1.5"></i> Iniciar Rutina del Área
+          </button>
         </div>
 
         <!-- Exercise Grid -->
@@ -833,7 +846,8 @@
 
               <!-- Quick Log Form -->
               <form onsubmit="handleLogWorkoutSubmit(event)" class="grid grid-cols-2 sm:grid-cols-5 gap-2 text-xs">
-                <input type="text" id="logExerciseName" required placeholder="Ej. Sentadillas" value="Sentadillas al Aire con Tempo" class="col-span-2 bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-white focus:outline-none focus:border-brand-cyan">
+                <input type="text" id="logExerciseName" list="dbExercisesDatalist" required placeholder="Ejercicio individual o área de trabajo" class="col-span-2 bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-white focus:outline-none focus:border-brand-cyan">
+                <datalist id="dbExercisesDatalist"></datalist>
                 <input type="number" id="logSeriesCount" min="1" max="10" value="3" title="Series completadas" class="bg-slate-950 border border-slate-700 rounded-xl px-2.5 py-2 text-white text-center" placeholder="Series">
                 <select id="logRpeSelect" title="Esfuerzo percibido (RPE)" class="bg-slate-950 border border-slate-700 rounded-xl px-2 py-2 text-white">
                   <option value="6">RPE 6 (Suave)</option>
@@ -1692,8 +1706,27 @@
           updateVideoDisplay();
           renderExerciseCatalog();
           updateRehabProtocol();
+          populateExerciseDatalistAndChatSelect();
         }
       } catch (e) {}
+    }
+
+    function populateExerciseDatalistAndChatSelect() {
+      const dl = document.getElementById('dbExercisesDatalist');
+      if (dl) {
+        const areas = [...new Set(EXERCISE_CATALOG.map(e => e.muscle).filter(Boolean))];
+        const opts = [
+          ...EXERCISE_CATALOG.map(e => `<option value="${e.name}">${e.muscle} · ${e.level}</option>`),
+          ...areas.map(a => `<option value="Rutina Área: ${a}">Área de Trabajo Completa</option>`)
+        ];
+        dl.innerHTML = opts.join('');
+      }
+      const chatSel = document.getElementById('chatSingleExerciseSelect');
+      if (chatSel) {
+        chatSel.innerHTML = EXERCISE_CATALOG.length
+          ? EXERCISE_CATALOG.map(e => `<option value="${e.id}">${e.name} (${e.muscle} · ${e.level})</option>`).join('')
+          : '<option value="">Cargando ejercicios...</option>';
+      }
     }
 
     async function loadPhysioPatientsFromDB() {
@@ -2607,13 +2640,51 @@
       }
     }
 
-    // Renderiza el mensaje de bienvenida y selector de áreas una vez logueado
+    let CHAT_TRAINING_MODE = 'area';
+
+    function switchChatTrainingMode(mode) {
+      CHAT_TRAINING_MODE = mode === 'single' ? 'single' : 'area';
+      const panelArea = document.getElementById('chatModePanelArea');
+      const panelSingle = document.getElementById('chatModePanelSingle');
+      const btnArea = document.getElementById('btnChatModeArea');
+      const btnSingle = document.getElementById('btnChatModeSingle');
+      if (panelArea) panelArea.classList.toggle('hidden', CHAT_TRAINING_MODE !== 'area');
+      if (panelSingle) panelSingle.classList.toggle('hidden', CHAT_TRAINING_MODE !== 'single');
+      if (btnArea) {
+        btnArea.className = CHAT_TRAINING_MODE === 'area'
+          ? 'flex-1 py-2 px-3 rounded-xl text-xs font-black bg-brand-cyan text-slate-950 shadow-glow-cyan transition flex items-center justify-center gap-1.5'
+          : 'flex-1 py-2 px-3 rounded-xl text-xs font-bold text-slate-300 hover:text-white transition flex items-center justify-center gap-1.5';
+      }
+      if (btnSingle) {
+        btnSingle.className = CHAT_TRAINING_MODE === 'single'
+          ? 'flex-1 py-2 px-3 rounded-xl text-xs font-black bg-brand-emerald text-slate-950 shadow-glow-emerald transition flex items-center justify-center gap-1.5'
+          : 'flex-1 py-2 px-3 rounded-xl text-xs font-bold text-slate-300 hover:text-white transition flex items-center justify-center gap-1.5';
+      }
+      if (CHAT_TRAINING_MODE === 'single') {
+        populateExerciseDatalistAndChatSelect();
+      }
+    }
+
+    function launchDirectSingleExerciseFromChat() {
+      const sel = document.getElementById('chatSingleExerciseSelect');
+      const exId = sel?.value;
+      if (!exId) {
+        alert('Espera un segundo mientras cargan los ejercicios de la base de datos.');
+        return;
+      }
+      prescribeSingleExercise(exId);
+    }
+
+    // Renderiza el mensaje de bienvenida y selector de modalidad (Por Área vs Ejercicio Individual)
     function renderChatbotWelcome() {
       const messagesContainer = document.getElementById('chatMessages');
       if (!messagesContainer) return;
 
       const userName = STATE.currentUser ? STATE.currentUser.name : 'Atleta';
       const userPlan = (STATE.currentUser && STATE.currentUser.plan ? STATE.currentUser.plan : 'principiante').toUpperCase();
+      const singleOptions = EXERCISE_CATALOG.length
+        ? EXERCISE_CATALOG.map(e => `<option value="${e.id}">${e.name} (${e.muscle} · ${e.level})</option>`).join('')
+        : '<option value="">Cargando ejercicios...</option>';
 
       messagesContainer.innerHTML = `
         <!-- Welcome Message -->
@@ -2630,109 +2701,138 @@
               </span>
             </div>
             <p class="text-xs text-slate-300 leading-relaxed">
-              Soy tu <strong>Asistente FitHome IA</strong>. Estoy listo para estructurar una rutina específica según tus indicaciones.
+              Puedes entrenar <strong>por Área de Trabajo</strong> (rutina completa de una zona muscular) o escoger <strong>un solo Ejercicio Individual</strong> con su dosificación exacta.
             </p>
             <p class="text-xs text-white font-semibold">
-              ¿Qué área del cuerpo deseas entrenar hoy o qué indicaciones tienes?
+              ¿Cómo quieres entrenar hoy?
             </p>
           </div>
         </div>
 
-        <!-- Interactive Area Selection Grid -->
-        <div id="stepAreaGrid" class="pl-11 space-y-2 pt-1 animate-fade-in">
-          <span class="text-[10px] font-bold uppercase tracking-wider text-slate-400 block">
-            Selecciona un área o escribe abajo tus indicaciones personalizadas:
-          </span>
-          <div class="grid grid-cols-2 sm:grid-cols-3 gap-2">
-            <button onclick="accommodateRoutine('Piernas', 'Intermedio', 'Mancuernas / Peso Corporal', 'Hipertrofia & Fuerza')" class="p-2.5 bg-slate-900 hover:bg-slate-800 border border-slate-700 hover:border-brand-orange rounded-xl text-left text-xs transition flex items-center gap-2 group">
-              <i class="fa-solid fa-person-running text-brand-orange group-hover:scale-110 transition"></i>
-              <div>
-                <strong class="text-white block text-xs">Piernas & Glúteos</strong>
-                <span class="text-[10px] text-slate-400">Cuádriceps, femorales</span>
-              </div>
+        <!-- Selector Principal de Modalidad: Por Área de Trabajo vs Ejercicio Individual -->
+        <div id="stepAreaGrid" class="pl-11 space-y-3 pt-1 animate-fade-in">
+          <div class="flex items-center gap-1.5 p-1 bg-slate-950 border border-slate-800 rounded-2xl">
+            <button type="button" id="btnChatModeArea" onclick="switchChatTrainingMode('area')" class="flex-1 py-2 px-3 rounded-xl text-xs font-black bg-brand-cyan text-slate-950 shadow-glow-cyan transition flex items-center justify-center gap-1.5">
+              <i class="fa-solid fa-layer-group"></i> Por Área de Trabajo
             </button>
-
-            <button onclick="accommodateRoutine('Pecho', 'Intermedio', 'Mancuernas / Peso Corporal', 'Hipertrofia Pectoral')" class="p-2.5 bg-slate-900 hover:bg-slate-800 border border-slate-700 hover:border-brand-cyan rounded-xl text-left text-xs transition flex items-center gap-2 group">
-              <i class="fa-solid fa-hand-fist text-brand-cyan group-hover:scale-110 transition"></i>
-              <div>
-                <strong class="text-white block text-xs">Pecho & Tríceps</strong>
-                <span class="text-[10px] text-slate-400">Empuje horizontal</span>
-              </div>
-            </button>
-
-            <button onclick="accommodateRoutine('Espalda', 'Intermedio', 'Mancuernas / Barra', 'Cadena Posterior')" class="p-2.5 bg-slate-900 hover:bg-slate-800 border border-slate-700 hover:border-brand-emerald rounded-xl text-left text-xs transition flex items-center gap-2 group">
-              <i class="fa-solid fa-arrows-left-right-to-line text-brand-emerald group-hover:scale-110 transition"></i>
-              <div>
-                <strong class="text-white block text-xs">Espalda & Bíceps</strong>
-                <span class="text-[10px] text-slate-400">Tracción dorsal</span>
-              </div>
-            </button>
-
-            <button onclick="accommodateRoutine('Hombros', 'Intermedio', 'Mancuernas / Bandas', 'Deltoides 3D')" class="p-2.5 bg-slate-900 hover:bg-slate-800 border border-slate-700 hover:border-brand-purple rounded-xl text-left text-xs transition flex items-center gap-2 group">
-              <i class="fa-solid fa-hand-back-fist text-purple-400 group-hover:scale-110 transition"></i>
-              <div>
-                <strong class="text-white block text-xs">Hombros & Brazos</strong>
-                <span class="text-[10px] text-slate-400">Deltoides y brazos</span>
-              </div>
-            </button>
-
-            <button onclick="accommodateRoutine('Core', 'Intermedio', 'Peso Corporal', 'Estabilidad Lumbopélvica')" class="p-2.5 bg-slate-900 hover:bg-slate-800 border border-slate-700 hover:border-cyan-400 rounded-xl text-left text-xs transition flex items-center gap-2 group">
-              <i class="fa-solid fa-shield-halved text-brand-cyan group-hover:scale-110 transition"></i>
-              <div>
-                <strong class="text-white block text-xs">Core & Abdomen</strong>
-                <span class="text-[10px] text-slate-400">Planchas, lumbar</span>
-              </div>
-            </button>
-
-            <button onclick="accommodateRoutine('FullBody', 'Intermedio', 'Todo Equipo', 'Quema Calórica')" class="p-2.5 bg-slate-900 hover:bg-slate-800 border border-slate-700 hover:border-amber-400 rounded-xl text-left text-xs transition flex items-center gap-2 group">
-              <i class="fa-solid fa-fire text-amber-400 group-hover:scale-110 transition"></i>
-              <div>
-                <strong class="text-white block text-xs">Full Body (Completo)</strong>
-                <span class="text-[10px] text-slate-400">Circuito funcional</span>
-              </div>
+            <button type="button" id="btnChatModeSingle" onclick="switchChatTrainingMode('single')" class="flex-1 py-2 px-3 rounded-xl text-xs font-bold text-slate-300 hover:text-white transition flex items-center justify-center gap-1.5">
+              <i class="fa-solid fa-dumbbell"></i> Ejercicio Individual
             </button>
           </div>
 
-          
-          <!-- Botón Destacado para Consultar Dosis de un Solo Ejercicio por Partes del Cuerpo -->
-          <div class="p-3 bg-slate-900 border border-cyan-500/40 rounded-xl space-y-2 shadow-inner">
-            <div class="flex items-center justify-between">
-              <span class="text-xs font-bold text-brand-cyan flex items-center gap-1.5">
-                <i class="fa-solid fa-calculator"></i> ¿Solo quieres hacer UN EJERCICIO? (Calculadora de Series y Reps)
+          <!-- PANEL A: RUTINA POR ÁREA DE TRABAJO -->
+          <div id="chatModePanelArea" class="space-y-2">
+            <span class="text-[10px] font-bold uppercase tracking-wider text-slate-400 block">
+              Elige el área muscular para generar tu secuencia de ejercicios:
+            </span>
+            <div class="grid grid-cols-2 sm:grid-cols-3 gap-2">
+              <button onclick="accommodateRoutine('Piernas', STATE.currentLevel || 'Principiante', 'Mancuernas / Peso Corporal', 'Fuerza Tren Inferior')" class="p-2.5 bg-slate-900 hover:bg-slate-800 border border-slate-700 hover:border-brand-orange rounded-xl text-left text-xs transition flex items-center gap-2 group">
+                <i class="fa-solid fa-person-running text-brand-orange group-hover:scale-110 transition"></i>
+                <div>
+                  <strong class="text-white block text-xs">Piernas & Glúteos</strong>
+                  <span class="text-[10px] text-slate-400">Cuádriceps, glúteos</span>
+                </div>
+              </button>
+
+              <button onclick="accommodateRoutine('Pecho', STATE.currentLevel || 'Principiante', 'Mancuernas / Peso Corporal', 'Hipertrofia Pectoral')" class="p-2.5 bg-slate-900 hover:bg-slate-800 border border-slate-700 hover:border-brand-cyan rounded-xl text-left text-xs transition flex items-center gap-2 group">
+                <i class="fa-solid fa-hand-fist text-brand-cyan group-hover:scale-110 transition"></i>
+                <div>
+                  <strong class="text-white block text-xs">Pecho</strong>
+                  <span class="text-[10px] text-slate-400">Empuje pectoral</span>
+                </div>
+              </button>
+
+              <button onclick="accommodateRoutine('Espalda', STATE.currentLevel || 'Principiante', 'Mancuernas / Barra', 'Cadena Posterior')" class="p-2.5 bg-slate-900 hover:bg-slate-800 border border-slate-700 hover:border-brand-emerald rounded-xl text-left text-xs transition flex items-center gap-2 group">
+                <i class="fa-solid fa-arrows-left-right-to-line text-brand-emerald group-hover:scale-110 transition"></i>
+                <div>
+                  <strong class="text-white block text-xs">Espalda</strong>
+                  <span class="text-[10px] text-slate-400">Tracción dorsal</span>
+                </div>
+              </button>
+
+              <button onclick="accommodateRoutine('Hombros', STATE.currentLevel || 'Principiante', 'Mancuernas / Bandas', 'Deltoides 3D')" class="p-2.5 bg-slate-900 hover:bg-slate-800 border border-slate-700 hover:border-brand-purple rounded-xl text-left text-xs transition flex items-center gap-2 group">
+                <i class="fa-solid fa-hand-back-fist text-purple-400 group-hover:scale-110 transition"></i>
+                <div>
+                  <strong class="text-white block text-xs">Hombros</strong>
+                  <span class="text-[10px] text-slate-400">Deltoides y estabilidad</span>
+                </div>
+              </button>
+
+              <button onclick="accommodateRoutine('Brazos', STATE.currentLevel || 'Principiante', 'Mancuernas / Peso Corporal', 'Bíceps & Tríceps')" class="p-2.5 bg-slate-900 hover:bg-slate-800 border border-slate-700 hover:border-yellow-400 rounded-xl text-left text-xs transition flex items-center gap-2 group">
+                <i class="fa-solid fa-dumbbell text-yellow-400 group-hover:scale-110 transition"></i>
+                <div>
+                  <strong class="text-white block text-xs">Brazos</strong>
+                  <span class="text-[10px] text-slate-400">Bíceps y tríceps</span>
+                </div>
+              </button>
+
+              <button onclick="accommodateRoutine('Core', STATE.currentLevel || 'Principiante', 'Peso Corporal', 'Estabilidad Lumbopélvica')" class="p-2.5 bg-slate-900 hover:bg-slate-800 border border-slate-700 hover:border-cyan-400 rounded-xl text-left text-xs transition flex items-center gap-2 group">
+                <i class="fa-solid fa-shield-halved text-brand-cyan group-hover:scale-110 transition"></i>
+                <div>
+                  <strong class="text-white block text-xs">Core & Abdomen</strong>
+                  <span class="text-[10px] text-slate-400">Planchas, lumbar</span>
+                </div>
+              </button>
+
+              <button onclick="accommodateRoutine('Full Body', STATE.currentLevel || 'Principiante', 'Todo Equipo', 'Circuito Funcional')" class="sm:col-span-3 p-2.5 bg-slate-900 hover:bg-slate-800 border border-slate-700 hover:border-amber-400 rounded-xl text-left text-xs transition flex items-center justify-between group">
+                <div class="flex items-center gap-2">
+                  <i class="fa-solid fa-fire text-amber-400 group-hover:scale-110 transition"></i>
+                  <div>
+                    <strong class="text-white block text-xs">Full Body (Cuerpo Completo)</strong>
+                    <span class="text-[10px] text-slate-400">Circuito integral multi-articular</span>
+                  </div>
+                </div>
+                <i class="fa-solid fa-chevron-right text-amber-400 text-xs"></i>
+              </button>
+            </div>
+          </div>
+
+          <!-- PANEL B: UN SOLO EJERCICIO INDIVIDUAL -->
+          <div id="chatModePanelSingle" class="hidden p-3.5 bg-slate-900 border border-emerald-500/40 rounded-2xl space-y-3 shadow-inner">
+            <div class="space-y-1.5">
+              <span class="text-xs font-bold text-brand-emerald flex items-center gap-1.5">
+                <i class="fa-solid fa-dumbbell"></i> Selecciona UN solo ejercicio individual:
               </span>
-              <span class="text-[9px] px-2 py-0.5 rounded font-extrabold bg-cyan-500/20 text-cyan-300">Explorar por Músculo</span>
+              <div class="flex flex-col sm:flex-row gap-2">
+                <select id="chatSingleExerciseSelect" class="flex-1 bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-brand-emerald">
+                  ${singleOptions}
+                </select>
+                <button type="button" onclick="launchDirectSingleExerciseFromChat()" class="px-4 py-2 rounded-xl bg-gradient-to-r from-brand-emerald to-brand-cyan text-slate-950 font-black text-xs uppercase tracking-wider hover:opacity-95 transition shrink-0">
+                  <i class="fa-solid fa-calculator mr-1"></i> Calcular Dosis
+                </button>
+              </div>
             </div>
-            <p class="text-[11px] text-slate-300">
-              Selecciona la <strong>parte del cuerpo</strong> para ver sus ejercicios y calcular cuántas series y repeticiones hacer según tu <strong>peso corporal</strong> y <strong>nivel</strong>:
-            </p>
-            <div class="grid grid-cols-2 sm:grid-cols-4 gap-1.5 pt-1">
-              <button onclick="showSingleExercisesForBodyPart('Piernas')" class="p-2 bg-slate-950 hover:bg-slate-800 border border-slate-800 hover:border-brand-orange rounded-lg text-left text-[11px] text-white font-semibold flex items-center gap-1.5 transition">
-                <i class="fa-solid fa-person-running text-brand-orange text-xs"></i> 🦵 Piernas & Glúteos
-              </button>
-              <button onclick="showSingleExercisesForBodyPart('Pecho')" class="p-2 bg-slate-950 hover:bg-slate-800 border border-slate-800 hover:border-brand-cyan rounded-lg text-left text-[11px] text-white font-semibold flex items-center gap-1.5 transition">
-                <i class="fa-solid fa-hand-fist text-brand-cyan text-xs"></i> 🛡️ Pecho / Pectoral
-              </button>
-              <button onclick="showSingleExercisesForBodyPart('Espalda')" class="p-2 bg-slate-950 hover:bg-slate-800 border border-slate-800 hover:border-brand-emerald rounded-lg text-left text-[11px] text-white font-semibold flex items-center gap-1.5 transition">
-                <i class="fa-solid fa-arrows-left-right-to-line text-brand-emerald text-xs"></i> 🏹 Espalda / Dorsal
-              </button>
-              <button onclick="showSingleExercisesForBodyPart('Hombros')" class="p-2 bg-slate-950 hover:bg-slate-800 border border-slate-800 hover:border-purple-400 rounded-lg text-left text-[11px] text-white font-semibold flex items-center gap-1.5 transition">
-                <i class="fa-solid fa-hand-back-fist text-purple-400 text-xs"></i> 🦾 Hombros / Deltoides
-              </button>
-              <button onclick="showSingleExercisesForBodyPart('Brazos')" class="p-2 bg-slate-950 hover:bg-slate-800 border border-slate-800 hover:border-yellow-400 rounded-lg text-left text-[11px] text-white font-semibold flex items-center gap-1.5 transition">
-                <i class="fa-solid fa-dumbbell text-yellow-400 text-xs"></i> ⚡ Bíceps & Tríceps
-              </button>
-              <button onclick="showSingleExercisesForBodyPart('Core')" class="p-2 bg-slate-950 hover:bg-slate-800 border border-slate-800 hover:border-cyan-400 rounded-lg text-left text-[11px] text-white font-semibold flex items-center gap-1.5 transition">
-                <i class="fa-solid fa-shield-halved text-cyan-400 text-xs"></i> 🧱 Core & Abdomen
-              </button>
-              <button onclick="showSingleExercisesForBodyPart('Full Body')" class="p-2 bg-slate-950 hover:bg-slate-800 border border-slate-800 hover:border-amber-400 rounded-lg text-left text-[11px] text-white font-semibold flex items-center gap-1.5 transition">
-                <i class="fa-solid fa-fire text-amber-400 text-xs"></i> 🔥 Full Body Completo
-              </button>
-              <button onclick="showSingleExercisesForBodyPart('Rehabilitación')" class="p-2 bg-slate-950 hover:bg-slate-800 border border-slate-800 hover:border-orange-500 rounded-lg text-left text-[11px] text-white font-semibold flex items-center gap-1.5 transition">
-                <i class="fa-solid fa-heart-pulse text-brand-orange text-xs"></i> 🩹 Ejercicios de Lesión
-              </button>
+
+            <div class="pt-2 border-t border-slate-800 space-y-1.5">
+              <span class="text-[10px] font-bold uppercase text-slate-400 block">O explora ejercicios individuales por músculo:</span>
+              <div class="grid grid-cols-2 sm:grid-cols-4 gap-1.5">
+                <button onclick="showSingleExercisesForBodyPart('Piernas')" class="p-2 bg-slate-950 hover:bg-slate-800 border border-slate-800 hover:border-brand-orange rounded-lg text-left text-[11px] text-white font-semibold flex items-center gap-1.5 transition">
+                  <i class="fa-solid fa-person-running text-brand-orange text-xs"></i> Piernas
+                </button>
+                <button onclick="showSingleExercisesForBodyPart('Pecho')" class="p-2 bg-slate-950 hover:bg-slate-800 border border-slate-800 hover:border-brand-cyan rounded-lg text-left text-[11px] text-white font-semibold flex items-center gap-1.5 transition">
+                  <i class="fa-solid fa-hand-fist text-brand-cyan text-xs"></i> Pecho
+                </button>
+                <button onclick="showSingleExercisesForBodyPart('Espalda')" class="p-2 bg-slate-950 hover:bg-slate-800 border border-slate-800 hover:border-brand-emerald rounded-lg text-left text-[11px] text-white font-semibold flex items-center gap-1.5 transition">
+                  <i class="fa-solid fa-arrows-left-right-to-line text-brand-emerald text-xs"></i> Espalda
+                </button>
+                <button onclick="showSingleExercisesForBodyPart('Hombros')" class="p-2 bg-slate-950 hover:bg-slate-800 border border-slate-800 hover:border-purple-400 rounded-lg text-left text-[11px] text-white font-semibold flex items-center gap-1.5 transition">
+                  <i class="fa-solid fa-hand-back-fist text-purple-400 text-xs"></i> Hombros
+                </button>
+                <button onclick="showSingleExercisesForBodyPart('Brazos')" class="p-2 bg-slate-950 hover:bg-slate-800 border border-slate-800 hover:border-yellow-400 rounded-lg text-left text-[11px] text-white font-semibold flex items-center gap-1.5 transition">
+                  <i class="fa-solid fa-dumbbell text-yellow-400 text-xs"></i> Brazos
+                </button>
+                <button onclick="showSingleExercisesForBodyPart('Core')" class="p-2 bg-slate-950 hover:bg-slate-800 border border-slate-800 hover:border-cyan-400 rounded-lg text-left text-[11px] text-white font-semibold flex items-center gap-1.5 transition">
+                  <i class="fa-solid fa-shield-halved text-cyan-400 text-xs"></i> Core
+                </button>
+                <button onclick="showSingleExercisesForBodyPart('Full Body')" class="p-2 bg-slate-950 hover:bg-slate-800 border border-slate-800 hover:border-amber-400 rounded-lg text-left text-[11px] text-white font-semibold flex items-center gap-1.5 transition">
+                  <i class="fa-solid fa-fire text-amber-400 text-xs"></i> Full Body
+                </button>
+                <button onclick="showSingleExercisesForBodyPart('Rehabilitación')" class="p-2 bg-slate-950 hover:bg-slate-800 border border-slate-800 hover:border-orange-500 rounded-lg text-left text-[11px] text-white font-semibold flex items-center gap-1.5 transition">
+                  <i class="fa-solid fa-heart-pulse text-brand-orange text-xs"></i> Lesión
+                </button>
+              </div>
             </div>
           </div>
-          
 
           <!-- Botón Destacado de Lesiones -->
           <button onclick="selectGoal('recuperacion', 'Recuperación de Lesión')" class="w-full p-2.5 bg-slate-900 hover:bg-orange-950/60 border border-brand-orange/50 rounded-xl text-left text-xs transition flex items-center justify-between group shadow-glow-orange">
@@ -3478,59 +3578,48 @@
       // Feedback del usuario
       appendUserMessage(`Indicaciones de Rutina: <strong>Área ${area}</strong> | Nivel: <strong>${level}</strong>${userExtraIndications ? ` | Notas: <em>${userExtraIndications}</em>` : ''}`);
 
-      // Determinar ejercicios según el área
-      let primaryEx, secondaryEx, finisherEx, tempoTUT, restSecs, seriesCount, repsRange;
+      // Seleccionar ejercicios reales del área directamente desde la base de datos (EXERCISE_CATALOG)
+      const areaLower = (area || '').toLowerCase();
+      let targetMuscle = 'Full Body';
+      if (areaLower.includes('pecho') || areaLower.includes('pectoral')) targetMuscle = 'Pecho';
+      else if (areaLower.includes('espalda') || areaLower.includes('dorsal')) targetMuscle = 'Espalda';
+      else if (areaLower.includes('pierna') || areaLower.includes('gluteo') || areaLower.includes('cuadriceps')) targetMuscle = 'Piernas';
+      else if (areaLower.includes('hombro')) targetMuscle = 'Hombros';
+      else if (areaLower.includes('brazo') || areaLower.includes('bicep') || areaLower.includes('tricep')) targetMuscle = 'Brazos';
+      else if (areaLower.includes('core') || areaLower.includes('abdomen')) targetMuscle = 'Core';
 
-      if (area.toLowerCase().includes('pecho') || area.toLowerCase().includes('pectoral')) {
-        primaryEx = EXERCISE_CATALOG.find(e => e.id === 'c2') || EXERCISE_CATALOG[4];
-        secondaryEx = { name: 'Press Pectoral con Mancuernas en Suelo', series: '4', reps: '10-12', tempo: '3-1-1', cue: 'Escápulas firmes, codos a 45°' };
-        finisherEx = { name: 'Fondos de Tríceps en Silla', series: '3', reps: '12-15', tempo: '3-0-1', cue: 'Extensión completa sin adelantar hombros' };
-        tempoTUT = '3-1-1-0 (3s excéntrico)';
-        restSecs = '60-75s';
-        seriesCount = '4';
-        repsRange = '10-12';
-      } else if (area.toLowerCase().includes('espalda') || area.toLowerCase().includes('dorsal')) {
-        primaryEx = EXERCISE_CATALOG.find(e => e.id === 'e2') || EXERCISE_CATALOG[7];
-        secondaryEx = { name: 'Remo Invertido Horizontal con Apoyo', series: '3', reps: '10-12', tempo: '3-1-2', cue: 'Tracción escapular activa' };
-        finisherEx = { name: 'Curl de Bíceps con Tempo Excéntrico', series: '3', reps: '12', tempo: '3-1-1', cue: 'Codos inmóviles junto al torso' };
-        tempoTUT = '3-1-2-0 (Pausa arriba)';
-        restSecs = '60s';
-        seriesCount = '4';
-        repsRange = '10-12';
-      } else if (area.toLowerCase().includes('pierna') || area.toLowerCase().includes('gluteo') || area.toLowerCase().includes('cuadriceps')) {
-        primaryEx = EXERCISE_CATALOG.find(e => e.id === 'p2') || EXERCISE_CATALOG[1];
-        secondaryEx = { name: 'Zancadas Búlgaras / Split Squat', series: '3', reps: '10 / pierna', tempo: '3-1-1', cue: 'Rodilla alineada con el segundo dedo' };
-        finisherEx = { name: 'Puente de Glúteos Isométrico con Apoyo', series: '3', reps: '15 reps (2s pausa)', tempo: '2-2-1', cue: 'Retroversión pélvica al bloquear arriba' };
-        tempoTUT = '3-2-1-0 (2s pausa en paralelo)';
-        restSecs = '75-90s';
-        seriesCount = '4';
-        repsRange = '8-10';
-      } else if (area.toLowerCase().includes('hombro') || area.toLowerCase().includes('brazo') || area.toLowerCase().includes('biceps') || area.toLowerCase().includes('triceps')) {
-        primaryEx = EXERCISE_CATALOG.find(e => e.id === 'h1') || EXERCISE_CATALOG[0];
-        secondaryEx = { name: 'Elevaciones Laterales con Pausa Isométrica', series: '3', reps: '12-15', tempo: '3-1-2', cue: 'Plano escapular sin balanceo' };
-        finisherEx = { name: 'Superserie Bíceps Martillo + Extensiones Tríceps', series: '3', reps: '12 + 12', tempo: '3-0-1', cue: 'Tensión continua sin perder tensión' };
-        tempoTUT = '3-1-1-0';
-        restSecs = '60s';
-        seriesCount = '3-4';
-        repsRange = '10-15';
-      } else if (area.toLowerCase().includes('core') || area.toLowerCase().includes('abdomen')) {
-        primaryEx = EXERCISE_CATALOG.find(e => e.id === 'r_lumbar') || EXERCISE_CATALOG[9];
-        secondaryEx = { name: 'Plancha Isométrica con Protracción Escapular', series: '3', reps: '45s isométrico', tempo: 'Isométrico', cue: 'Glúteos y core en tensión máxima' };
-        finisherEx = { name: 'Dead-Bug Controlado para Transverso Abdominal', series: '3', reps: '10 / lado', tempo: '3-1-2', cue: 'Espalda baja pegada al suelo' };
-        tempoTUT = 'Isométrico & 3-1-2';
-        restSecs = '45-60s';
-        seriesCount = '3';
-        repsRange = '45s o 10-12 reps';
+      let areaExercises = [];
+      if (targetMuscle === 'Full Body') {
+        const pickFirst = (m) => EXERCISE_CATALOG.find(e => e.muscle === m && e.level !== 'Rehabilitación');
+        areaExercises = [
+          pickFirst('Full Body'),
+          pickFirst('Piernas'),
+          pickFirst('Pecho'),
+          pickFirst('Espalda'),
+          pickFirst('Core')
+        ].filter(Boolean);
       } else {
-        // Full Body
-        primaryEx = EXERCISE_CATALOG.find(e => e.id === 'fb1') || EXERCISE_CATALOG[1];
-        secondaryEx = { name: 'Remo Unilateral + Flexiones en Superserie', series: '3', reps: '10 reps c/u', tempo: '3-1-1', cue: 'Transición fluida sin descansar' };
-        finisherEx = { name: 'Plancha Dinámica con Toque de Hombros', series: '3', reps: '20 toques', tempo: 'Control', cue: 'Caderas sin oscilar' };
-        tempoTUT = '3-1-1-0 Dinámico';
-        restSecs = '60s';
-        seriesCount = '4';
-        repsRange = '10-12';
+        areaExercises = EXERCISE_CATALOG.filter(e => e.muscle === targetMuscle && e.level !== 'Rehabilitación');
+        if (areaExercises.length < 3) {
+          const extras = EXERCISE_CATALOG.filter(e => e.muscle === targetMuscle && !areaExercises.includes(e));
+          areaExercises = areaExercises.concat(extras);
+        }
+        if (areaExercises.length < 3) {
+          const coreSupport = EXERCISE_CATALOG.filter(e => e.muscle === 'Core' && !areaExercises.includes(e));
+          areaExercises = areaExercises.concat(coreSupport);
+        }
       }
+      areaExercises = areaExercises.slice(0, 3);
+      if (areaExercises.length === 0) {
+        appendBotMessage('<p class="text-xs text-amber-300">Aún están cargando los ejercicios desde la base de datos. Intenta en un segundo.</p>');
+        return;
+      }
+
+      const primaryEx = areaExercises[0];
+      let tempoTUT = primaryEx.tempo || '3-1-2-0';
+      let restSecs = primaryEx.rest || '60s';
+      let seriesCount = primaryEx.series || '3';
+      let repsRange = primaryEx.reps || '10-12';
 
       // Calcular ajustes dinámicos según Edad, Peso, Estatura (IMC) y Nivel del usuario
       const p = STATE.userProfile || {
@@ -3628,32 +3717,27 @@
               </div>
             </div>
 
-            <!-- Desglose de Ejercicios en Secuencia -->
+            <!-- Desglose de Ejercicios en Secuencia (100% desde Base de Datos) -->
             <div class="space-y-2 text-xs">
-              <div class="p-2.5 rounded-xl bg-slate-950 border border-cyan-500/30 flex items-start justify-between gap-2">
-                <div>
-                  <span class="text-[10px] font-black text-brand-cyan uppercase">1. Ejercicio Primario (Cargado en Pantalla):</span>
-                  <strong class="text-white block">${primaryEx.name}</strong>
-                  <span class="text-slate-400 text-[11px]">Tempo: ${primaryEx.tempo} · Dosis: ${primaryEx.series} x ${primaryEx.reps}</span>
+              ${areaExercises.map((exItem, idx) => `
+                <div class="p-2.5 rounded-xl bg-slate-950 border ${idx === 0 ? 'border-cyan-500/40' : 'border-slate-800'} flex items-center justify-between gap-2">
+                  <div class="min-w-0">
+                    <span class="text-[10px] font-black ${idx === 0 ? 'text-brand-cyan' : 'text-slate-400'} uppercase block">
+                      ${idx + 1}. ${idx === 0 ? 'Ejercicio Principal (En Pantalla)' : 'Siguiente en la Rutina'} · ${exItem.muscle}
+                    </span>
+                    <strong class="text-white block truncate">${exItem.name}</strong>
+                    <span class="text-slate-400 text-[11px]">Tempo: ${exItem.tempo} · Dosis: ${exItem.series} x ${exItem.reps}</span>
+                  </div>
+                  <div class="flex items-center gap-1.5 shrink-0">
+                    <button type="button" onclick="loadExerciseToVideoPlayer('${exItem.id}')" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-brand-cyan hover:text-slate-950 text-brand-cyan text-[10px] font-bold transition" title="Ver video de este ejercicio">
+                      <i class="fa-solid fa-play"></i> Video
+                    </button>
+                    <button type="button" onclick="prescribeSingleExercise('${exItem.id}')" class="px-2.5 py-1 rounded-lg bg-emerald-500/15 hover:bg-brand-emerald hover:text-slate-950 text-emerald-300 border border-emerald-500/30 text-[10px] font-bold transition" title="Hacer como ejercicio individual">
+                      Individual
+                    </button>
+                  </div>
                 </div>
-                <span class="text-[10px] px-2 py-0.5 rounded bg-cyan-500/20 text-cyan-300 font-bold shrink-0">Activo</span>
-              </div>
-
-              <div class="p-2.5 rounded-xl bg-slate-950 border border-slate-800 flex items-start justify-between gap-2">
-                <div>
-                  <span class="text-[10px] font-bold text-slate-400 uppercase">2. Ejercicio Secundario / Accesorio:</span>
-                  <strong class="text-slate-200 block">${secondaryEx.name}</strong>
-                  <span class="text-slate-400 text-[11px]">Dosis: ${secondaryEx.series} x ${secondaryEx.reps} (TUT ${secondaryEx.tempo}) · ${secondaryEx.cue}</span>
-                </div>
-              </div>
-
-              <div class="p-2.5 rounded-xl bg-slate-950 border border-slate-800 flex items-start justify-between gap-2">
-                <div>
-                  <span class="text-[10px] font-bold text-slate-400 uppercase">3. Finisher / Estabilización:</span>
-                  <strong class="text-slate-200 block">${finisherEx.name}</strong>
-                  <span class="text-slate-400 text-[11px]">Dosis: ${finisherEx.series} x ${finisherEx.reps} · ${finisherEx.cue}</span>
-                </div>
-              </div>
+              `).join('')}
             </div>
 
             <!-- Botones de Acción -->
@@ -4003,7 +4087,23 @@
           p.className = 'muscle-pill px-4 py-2 rounded-xl bg-slate-900 border border-slate-800 text-slate-300 hover:text-white shrink-0';
         }
       });
+      const banner = document.getElementById('catalogAreaRoutineBanner');
+      const bannerTxt = document.getElementById('catalogAreaRoutineText');
+      if (banner) {
+        if (muscle !== 'all') {
+          banner.classList.remove('hidden');
+          if (bannerTxt) bannerTxt.textContent = `Área seleccionada: ${muscle}. Inicia la rutina completa del área o elige abajo un solo ejercicio individual.`;
+        } else {
+          banner.classList.add('hidden');
+        }
+      }
       renderExerciseCatalog();
+    }
+
+    function startSelectedAreaRoutineFromCatalog() {
+      const area = catalogFilterMuscle !== 'all' ? catalogFilterMuscle : 'Full Body';
+      document.getElementById('asistente')?.scrollIntoView({ behavior: 'smooth' });
+      accommodateRoutine(area, STATE.currentLevel || 'Principiante', 'Mancuernas / Peso Corporal', 'Rutina por Área de Trabajo');
     }
 
     function renderExerciseCatalog() {
